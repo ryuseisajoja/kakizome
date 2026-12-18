@@ -12,6 +12,9 @@
 html,body{height:100%;margin:0}
 body{display:flex;flex-direction:column;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));background:#b4dbf5;color:#2f3651;font:15px/1.5 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow:hidden;overscroll-behavior:none}
 h1{margin:0;font-size:20px}
+.themes{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.themes button{height:36px;font-size:14px;padding:0 14px;background:rgba(255,255,255,.7)}
+.themes button[aria-pressed=true]{background:#2f3651;color:#fff}
 .wrap{flex:1;min-height:0;width:100%;display:flex;justify-content:center;align-items:center}
 .paper{position:relative;height:100%;max-width:100%;aspect-ratio:3/4;background:#fffdf7;border-radius:6px;box-shadow:0 6px 20px rgba(60,60,100,.18)}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;border-radius:6px}
@@ -43,9 +46,10 @@ button.main{background:#2f3651;color:#fff}
 </head>
 <body>
 <h1>書き初め <button type="button" id="openGal" hidden>みんなの作品</button></h1>
+<div class="themes" id="themes"></div>
 <div class="wrap"><div class="paper" id="paper"><canvas id="cv"></canvas></div></div>
 <div class="bar">
-  <input id="name" maxlength="12" placeholder="名前（右下に入ります）" autocomplete="off">
+  <input id="name" maxlength="12" placeholder="名前" autocomplete="off">
   <span class="sizes"><button type="button" data-s=".6">細</button><button type="button" data-s="1" aria-pressed="true">中</button><button type="button" data-s="1.7">太</button></span>
   <button type="button" id="undo">戻す</button>
   <button type="button" id="clear">消す</button>
@@ -57,12 +61,15 @@ button.main{background:#2f3651;color:#fff}
   <p class="note" id="msg">スマホは画像を長押しで保存できます。発表のときにZoomのチャットに貼るか、画面共有してください。</p>
   <div class="bar"><button type="button" class="main" id="submit" hidden>提出する</button><button type="button" id="share">保存・送る</button><button type="button" id="back">書き直す</button></div>
 </div>
-<div class="gal" id="gal"><h2>みんなの書き初め<button type="button" id="closeGal">閉じる</button></h2><div id="galBody"></div>
+<div class="gal" id="gal"><h2>みんなの書き初め<button type="button" id="closeGal">閉じる</button></h2><div class="themes" id="galThemes"></div><div id="galBody"></div>
 <details class="host"><summary>主催者用</summary><div class="bar"><input id="key" type="password" placeholder="合言葉" autocomplete="off"><button type="button" class="main" id="reveal">公開する</button><button type="button" id="hide">非公開に戻す</button></div><p class="note" id="hostMsg"></p></details></div>
 <div class="big" id="big"><img id="bigImg" alt=""></div>
 <script>
 {
 /* 作品を集めるときは、Apps ScriptのウェブアプリURLを入れる */
+const THEMES=["2027年の一文字","2027年に行きたい地域","テスト"];
+let theme=THEMES[0],galTheme=THEMES[0];
+const tbtn=(el,cur,fn)=>{el.innerHTML=THEMES.map(t=>`<button type="button" aria-pressed="${t===cur}">${t}</button>`).join("");el.onclick=e=>{const b=e.target.closest("button");if(b)fn(b.textContent)}};
 const GAS_URL="https://script.google.com/macros/s/AKfycbw9ySk00osz0NwsMU0e6Mi6PDUj4HrPbY30wBgm5OZJhzpoLyrZSw0cyWFPonjsTOKt/exec";
 const cv=document.getElementById("cv"),ctx=cv.getContext("2d"),paper=document.getElementById("paper");
 let strokes=[],cur=null,size=1,dpr=1;
@@ -117,6 +124,7 @@ document.getElementById("save").onclick=()=>{
   const c=o.getContext("2d");c.fillStyle="#fffdf7";c.fillRect(0,0,W,H);
   c.drawImage(cv,0,0,W,H);
   const nm=document.getElementById("name").value.trim();
+  c.fillStyle="#9a8f7a";c.font='700 36px "Zen Maru Gothic",sans-serif';c.textAlign="left";c.fillText(theme,48,80);
   if(nm){c.fillStyle="#1d1d22";c.font='700 54px "Zen Maru Gothic",sans-serif';c.textAlign="right";
     [...nm].forEach((ch,i)=>c.fillText(ch,W-70,H-90-(nm.length-1-i)*62));
     c.fillStyle="#c8323c";c.fillRect(W-122,H-72,56,56);c.fillStyle="#fff";c.font='700 30px sans-serif';c.textAlign="center";c.fillText([...nm][0],W-94,H-33)}
@@ -143,7 +151,7 @@ $("submit").onclick=async()=>{
   if(!jpeg)return;
   $("submit").disabled=true;$("submit").textContent="送信中…";
   try{
-    const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({name:nm,img:jpeg})});
+    const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({name:nm,img:jpeg,theme})});
     const j=await r.json();if(!j.ok)throw 0;
     $("submit").textContent="提出しました";$("msg").textContent="提出できました。発表まではほかの人には見えません。書き直したら、もう一度提出すると新しい方に入れ替わります。";
   }catch(e){$("submit").disabled=false;$("submit").textContent="もう一度提出";$("msg").textContent="うまく送れませんでした。電波を確認して、もう一度押してください。"}
@@ -152,7 +160,7 @@ let timer=0;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 async function loadGal(){
   try{
-    const j=await (await fetch(GAS_URL+"?t="+Date.now())).json();
+    const j=await (await fetch(GAS_URL+"?theme="+encodeURIComponent(galTheme)+"&t="+Date.now())).json();
     if(!j.open){$("galBody").innerHTML=`<p class="wait">発表までお待ちください<br>いま${j.count}人が提出しています</p>`;timer=setTimeout(loadGal,5000);return}
     $("galBody").innerHTML=`<div class="grid">${j.items.map(x=>`<figure><img src="${esc(x.img)}" alt="${esc(x.name)}の書き初め"><figcaption>${esc(x.name)}</figcaption></figure>`).join("")}</div>`;
     timer=setTimeout(loadGal,15000);
@@ -164,12 +172,14 @@ $("galBody").onclick=e=>{if(e.target.tagName==="IMG"){$("bigImg").src=e.target.s
 $("big").onclick=()=>$("big").classList.remove("show");
 async function setOpen(open){
   try{
-    const j=await (await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"reveal",key:$("key").value,open})})).json();
+    const j=await (await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"reveal",key:$("key").value,open,theme:galTheme})})).json();
     $("hostMsg").textContent=j.ok?(open?"公開しました。":"非公開に戻しました。"):"合言葉がちがいます。";
     if(j.ok){clearTimeout(timer);loadGal()}
   }catch(e){$("hostMsg").textContent="うまく送れませんでした。"}
 }
 $("reveal").onclick=()=>setOpen(true);$("hide").onclick=()=>setOpen(false);
+const drawThemes=()=>{tbtn($("themes"),theme,t=>{theme=t;drawThemes()});tbtn($("galThemes"),galTheme,t=>{galTheme=t;drawThemes();clearTimeout(timer);$("galBody").innerHTML='<p class="wait">読み込み中…</p>';loadGal()})};
+drawThemes();
 if(location.hash==="#gallery"&&GAS_URL)$("openGal").click();
 }
 </script>
