@@ -32,8 +32,10 @@ h1{margin:0;font:400 25px/1.2 var(--fude)}
 /* 長押しの選択・コピー・虫めがね、ダブルタップの拡大を止める */
 html{-webkit-text-size-adjust:100%;touch-action:manipulation}
 button,button *,.app,.app *,#big,#big *{touch-action:manipulation}
-body,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+::selection{background:transparent}
 input{-webkit-user-select:text;user-select:text}
+input::selection{background:#ffd1de}
 .desk,.desk *{touch-action:none}
 #out{-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
 /* 机の上：下敷き・半紙・文鎮 */
@@ -62,7 +64,7 @@ input{-webkit-user-select:text;user-select:text}
 .over{position:fixed;inset:0;display:none;z-index:6}
 .over.show{display:flex}
 #done{flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
-#done img{min-height:0;max-width:min(100%,520px);max-height:calc(100dvh - 190px);box-shadow:0 8px 24px rgba(50,70,120,.3);-webkit-touch-callout:default}
+#done img{min-height:0;max-width:min(100%,520px);max-height:calc(100dvh - 250px);box-shadow:0 8px 24px rgba(50,70,120,.3);-webkit-touch-callout:default}
 #msg{margin:0;text-align:center}
 #msg:empty{display:none}
 .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
@@ -109,7 +111,7 @@ body{background:#bfe1f4}
 .over.sea{background-color:#c4e3f3;background-image:var(--grain)}
 .app{position:relative}
 button{border-radius:14px 9px 16px 8px/9px 15px 8px 14px;background:#fffdf6;box-shadow:0 2px 0 #d9cdb4,0 4px 9px rgba(60,60,90,.15)}
-button:active{transform:translateY(2px);box-shadow:0 1px 3px rgba(60,60,90,.2)}
+button.push,button:active{transform:translateY(2px);box-shadow:0 1px 3px rgba(60,60,90,.2)}
 button.main{background:var(--shu);color:#fffaf0;font:400 20px/1 var(--fude);box-shadow:inset 0 0 0 2.5px var(--shu),inset 0 0 0 4px rgba(255,250,240,.75),0 3px 8px rgba(120,40,40,.3)}
 /* テーマは短冊 */
 .themes,.sizes{background:none;padding:0;border-radius:0}
@@ -138,6 +140,30 @@ h1{white-space:nowrap}
 #maru.on path{animation:maru .8s ease-in-out forwards}
 #maru.on path+path{animation-delay:.75s;animation-duration:1.1s}
 @keyframes maru{to{stroke-dashoffset:0}}
+/* 先生の採点・おみくじ */
+.veil{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px;background:rgba(47,54,81,.8);z-index:3}
+.veil.show{display:flex}
+#card{display:contents}
+.hyo{width:min(100%,400px);padding:26px 26px 22px;background:#fffdf6 var(--grain);border-radius:2px;box-shadow:0 10px 30px rgba(30,30,60,.35);transform:rotate(-.6deg);position:relative}
+.hyo h2{margin:0 0 4px;font:400 22px/1.3 var(--fude)}
+.ten{display:flex;align-items:baseline;justify-content:center;gap:6px;color:#e4483d;font-family:var(--fude);transform:rotate(-4deg);margin:2px 0 10px}
+.ten b{font-size:88px;font-weight:400;line-height:1.05;border-bottom:5px double #e4483d;padding:0 8px}.ten span{font-size:30px}
+.sho{position:absolute;right:20px;top:14px;writing-mode:vertical-rl;padding:10px 7px;font:400 24px/1 var(--fude);background:linear-gradient(135deg,#f0cf73,#d9a93c 45%,#f6e0a0 60%,#d9a93c);color:#7c2a1e;box-shadow:0 2px 4px rgba(80,60,20,.3)}
+.hyo dl{display:grid;grid-template-columns:1fr auto;margin:0;border-top:1.500px solid #b9ab8c}
+.hyo dt,.hyo dd{margin:0;padding:7px 4px;border-bottom:1px dashed #cfc3a8;font-size:17px}
+.hyo dd{color:#e4483d;font-size:24px;line-height:1.1;text-align:center;min-width:44px}
+.hyo p{margin:14px 0 0;color:#e4483d;font-size:17px;line-height:1.7}
+.mikuji{writing-mode:vertical-rl;height:min(468px,calc(100dvh - 120px));max-width:100%;padding:22px 20px;background:#fffdf6 var(--grain);box-shadow:0 10px 30px rgba(30,30,60,.35);border:1.500px solid #d2453f;outline:5px solid #fffdf6;font:400 17px/1.75 var(--fude);animation:hiraku .7s ease-out}
+@keyframes hiraku{from{clip-path:inset(0 0 100% 0);transform:translateY(-14px)}to{clip-path:inset(0 0 0 0);transform:none}}
+.mikuji h2{margin:0;font:400 17px/1.5 var(--fude);color:#d2453f}
+.mikuji .un{margin:0 6px;font-size:58px;line-height:1.25;color:#d2453f;text-align:center;letter-spacing:.1em}
+.mikuji p{margin:0}.mikuji p b{font-weight:400;color:#d2453f;margin-inline-end:.7em}
+.mikuji .en{margin-inline:0;margin-block-start:6px;font-size:21px}
+.hako{width:120px;animation:furu .16s linear 7 alternate}
+@keyframes furu{from{transform:rotate(-13deg) translateY(-5px)}to{transform:rotate(13deg) translateY(5px)}}
+.veil a{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:14px 9px 16px 8px/9px 15px 8px 14px;background:#fffdf6;color:var(--ink);text-decoration:none;box-shadow:0 2px 0 #d9cdb4}
+@media(min-width:700px){.mikuji{font-size:20px;padding:28px 26px;height:min(556px,calc(100dvh - 120px))}.mikuji .en{font-size:25px}.mikuji .un{font-size:70px}}
+@media(max-height:560px) and (orientation:landscape){.veil{flex-direction:row}.hyo{padding:12px 20px;width:430px}.ten b{font-size:50px}.ten{margin:0 0 4px}.hyo dt,.hyo dd{padding:2px 4px;font-size:15px}.hyo p{margin-top:6px;font-size:14px;line-height:1.5}.mikuji{height:calc(100dvh - 34px);font-size:14px;line-height:1.7;padding:12px}.mikuji .un{font-size:40px}.mikuji .en{font-size:17px}}
 /* 書き初め展の紅白幕 */
 .maku{flex:none;height:34px;margin:calc(-1*max(12px,env(safe-area-inset-top))) calc(-1*max(16px,env(safe-area-inset-left))) 16px;padding-top:env(safe-area-inset-top);box-sizing:content-box;background:repeating-linear-gradient(90deg,#e2584c 0 34px,#fffaf2 34px 68px);-webkit-mask:radial-gradient(ellipse 104px 100% at 50% 0,#000 98%,transparent) 0 0/204px 100%,linear-gradient(#000,#000) 0 0/100% 14px no-repeat;mask:radial-gradient(ellipse 104px 100% at 50% 0,#000 98%,transparent) 0 0/204px 100%,linear-gradient(#000,#000) 0 0/100% 14px no-repeat}
 .kj,.kj:active{background:none;box-shadow:none}
@@ -162,7 +188,7 @@ h1{white-space:nowrap}
   .sizes{margin:0;width:100%}.sizes button,.sizes button[aria-pressed=true]{height:92px}.sizes svg{height:90px}
   .tools{gap:6px}.tools>button{min-height:38px}.fin input{height:40px;font-size:18px}.fin button{min-height:40px;font-size:19px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}#maru.on path{animation:none;stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}#maru.on path,.mikuji,.hako{animation:none}#maru.on path{stroke-dashoffset:0}}
 </style>
 </head>
 <body class="sea">
@@ -202,7 +228,8 @@ h1{white-space:nowrap}
 <svg id="brush" viewBox="0 0 96 150" aria-hidden="true"><path d="M20 112L78 6l12 7-58 106z" fill="#d9b27c"/><path d="M84 9.500l6 3.500-58 106-6-3z" fill="#b98d57"/><path d="M19 111l14 8-3 7-15-8z" fill="#46557f"/><path d="M15 117l15 8c-2 12-13 20-28 24 3-14 5-25 13-32z" fill="#1a1a20"/></svg>
 <div class="over sea" id="done" role="dialog" aria-label="できあがり">
   <div class="work"><img id="out" alt="書いた書き初め"><svg id="maru" viewBox="0 0 200 200" aria-hidden="true"><path pathLength="100" d="M104 98c-9-8-20 3-14 13 8 12 28 7 31-9 4-20-17-34-37-27-25 8-34 38-19 59 17 24 55 25 73 1 17-24 11-59-13-73"/><path pathLength="100" d="M128 60c2-22-30-29-38-9-15-14-40 3-31 22-22 0-29 30-9 38-15 14 0 39 20 33-1 21 30 28 39 10 13 16 39 3 34-17 21 3 31-26 13-36 17-12 6-39-15-35 1-3-1-6-13-6"/></svg></div><p id="msg" aria-live="polite"></p>
-  <div class="row"><button type="button" class="main" id="submit">提出する</button><button type="button" id="share">画像を保存</button><button type="button" id="back">書き直す</button></div>
+  <div class="row"><button type="button" class="main" id="submit">提出する</button><button type="button" id="mite">先生にみてもらう</button><button type="button" id="kuji">おみくじ</button><button type="button" id="share">画像を保存</button><button type="button" id="back">書き直す</button></div>
+  <div class="veil" id="veil"><div id="card"></div></div>
 </div>
 <div class="over sea" id="gal" role="dialog" aria-label="みんなの作品">
   <div class="maku" aria-hidden="true"></div><div class="gh"><h1>みんなの書き初め</h1><div class="themes" id="galThemes" role="group" aria-label="テーマ"></div><button type="button" id="closeGal">書くページへ</button></div>
@@ -329,10 +356,14 @@ cv.addEventListener("pointerup",lift);cv.addEventListener("pointercancel",lift);
 const desk=document.querySelector(".desk"),app=document.querySelector(".app");
 ["touchstart","touchmove","touchend"].forEach(t=>desk.addEventListener(t,e=>{if(e.cancelable)e.preventDefault()},{passive:false}));
 ["gesturestart","gesturechange","dblclick"].forEach(t=>app.addEventListener(t,e=>e.preventDefault(),{passive:false}));
-["contextmenu","selectstart","dragstart"].forEach(t=>app.addEventListener(t,e=>{if(e.target.tagName!=="INPUT")e.preventDefault()}));
+["contextmenu","selectstart","dragstart"].forEach(t=>document.addEventListener(t,e=>{if(!(e.target.closest&&e.target.closest("input,#out")))e.preventDefault()}));
 /* ボタンの連打：ダブルタップの拡大を止め、指を離すたびに1回ずつ押したことにする */
 let tap=null;
-document.addEventListener("touchstart",e=>{const t=e.changedTouches[0];tap=e.touches.length===1?{b:e.target.closest("button"),x:t.clientX,y:t.clientY}:null},{passive:true});
+document.addEventListener("touchstart",e=>{const t=e.changedTouches[0];tap=e.touches.length===1?{b:e.target.closest("button"),x:t.clientX,y:t.clientY}:null;
+  /* 書くページでは、長押しの選択が始まる前に止める */
+  if(app.contains(e.target)&&!e.target.closest("input")){if(e.cancelable)e.preventDefault();const g=getSelection();if(g&&g.rangeCount)g.removeAllRanges();if(tap&&tap.b)tap.b.classList.add("push")}
+},{passive:false});
+["touchend","touchcancel"].forEach(t=>document.addEventListener(t,()=>document.querySelectorAll(".push").forEach(x=>x.classList.remove("push")),{passive:true}));
 document.addEventListener("touchend",e=>{
   const el=e.target;if(!e.cancelable||desk.contains(el)||el.closest("input,#done"))return;
   const b=el.closest("button");
@@ -382,7 +413,7 @@ $("save").onclick=async()=>{
   try{made=await compose()}finally{$("save").disabled=false}
   $("out").src=made.png;$("maru").classList.remove("on");$("msg").textContent="";$("submit").disabled=false;$("submit").textContent="提出する";$("submit").onclick=submit;$("done").classList.add("show");
 };
-$("back").onclick=()=>$("done").classList.remove("show");
+$("back").onclick=()=>{$("done").classList.remove("show")};
 async function submit(){
   const b=$("submit"),m=made;b.disabled=true;b.textContent="送っています…";$("msg").textContent="";
   try{
@@ -399,6 +430,70 @@ $("share").onclick=async()=>{
   }catch(e){if(e&&e.name==="AbortError")return}
   const a=document.createElement("a");a.href=made.png;a.download="kakizome.png";a.click();
 };
+
+/* ===== 先生の採点 =====
+   筆の動きだけから計算する（何の字かは読み取っていない） */
+function grade(st){
+  const cl=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
+  let x0=9,y0=9,x1=-9,y1=-9,len=0,sx=0,sy=0,sw=0,jit=0,jn=0,iki=0,kn=0;
+  st.forEach(s=>{
+    const p=s.p;let hi=0,lo=9,pts=[p[0]];
+    p.forEach((q,i)=>{
+      const r=q[2]/2;x0=Math.min(x0,q[0]-r);x1=Math.max(x1,q[0]+r);y0=Math.min(y0,q[1]-r);y1=Math.max(y1,q[1]+r);
+      hi=Math.max(hi,q[2]);lo=Math.min(lo,q[2]);
+      if(i){const d=Math.hypot(q[0]-p[i-1][0],q[1]-p[i-1][1]),m=d*q[2];len+=d;sx+=q[0]*m;sy+=q[1]*m;sw+=m}
+      const e=pts[pts.length-1];if(Math.hypot(q[0]-e[0],q[1]-e[1])>=.028)pts.push(q);
+    });
+    if(p.length>5){iki+=1-lo/hi+p[Math.floor(p.length*.8)][3]*.6;kn++}
+    let a0=null,t0=null;
+    for(let i=1;i<pts.length;i++){
+      const a=Math.atan2(pts[i][1]-pts[i-1][1],pts[i][0]-pts[i-1][0]);
+      if(a0!==null){let t=a-a0;t=Math.atan2(Math.sin(t),Math.cos(t));if(t0!==null){jit+=Math.min(.7,Math.abs(t-t0));jn++}t0=t}
+      a0=a;
+    }
+  });
+  if(len<.3)return null;
+  const cx=(x0+x1)/2*.6+sx/sw*.4,cy=((y0+y1)/2*.6+sy/sw*.4),off=Math.hypot(cx-.5,(cy-.66)*.85),fill=Math.max(x1-x0,(y1-y0)/1.333);
+  const it=[
+    {k:"置き方",v:cl(100-Math.max(0,off-.008)*300,20),good:"半紙の真ん中に、気持ちよくおさまっています。",hint:cx<.42?"もう少し右に寄せると、もっと落ち着きます。":cx>.58?"もう少し左に寄せると、もっと落ち着きます。":cy<.58?"もう少し下から書くと、もっと落ち着きます。":"もう少し上から書くと、もっと落ち着きます。"},
+    {k:"大きさ",v:cl(fill<.6?100-(.6-fill)*190:fill>.93?100-(fill-.93)*330:100,20),good:"のびのびとした、ちょうどいい大きさです。",hint:fill<.6?"次は思いきって、もっと大きく書いてみましょう。":"まわりに少し余白があると、字が引き立ちます。"},
+    {k:"線のなめらかさ",v:cl(jn?100-Math.max(0,jit/jn-.04)*190:80,20),good:"線に迷いがなく、すっと引けています。",hint:"ひと息で、すっと引くつもりで書いてみましょう。"},
+    {k:"筆のいきおい",v:cl(kn?48+iki/kn*78:60,20),good:"筆にいきおいがあって、見ていて気持ちがいいです。",hint:"はらいを速く抜くと、いきおいが出ます。"}];
+  const avg=it[0].v*.3+it[1].v*.25+it[2].v*.28+it[3].v*.17,n=Math.round(42+avg*.58);
+  const top=it.reduce((a,b)=>b.v>a.v?b:a),low=it.reduce((a,b)=>b.v<a.v?b:a);
+  return {n,it,sho:n>=95?"特選":n>=89?"金賞":n>=81?"銀賞":n>=72?"銅賞":"努力賞",say:top.good+(low.v<88?low.hint:"言うことなしです！")};
+}
+const veil=$("veil"),card=$("card");
+const shut='<div class="row"><button type="button" data-shut>とじる</button></div>';
+veil.onclick=e=>{if(e.target===veil||e.target.closest("[data-shut]"))veil.classList.remove("show")};
+$("mite").onclick=()=>{
+  const g=grade(strokes());
+  card.innerHTML=(g?`<div class="hyo"><h2>${esc(made.name)}さん</h2><i class="sho" style="font-style:normal">${g.sho}</i><div class="ten"><b>${g.n}</b><span>点</span></div><dl>${g.it.map(x=>`<dt>${x.k}</dt><dd>${x.v>=88?"◎":x.v>=66?"○":"△"}</dd>`).join("")}</dl><p>${g.say}</p></div>`:'<div class="hyo"><p>まだ字が少なくて、点をつけられませんでした。もう少し書いてから見せてください。</p></div>')+shut;
+  veil.classList.add("show");
+};
+/* ===== おみくじ =====
+   名前から決めるので、同じ名前なら何度引いても同じ結果になる */
+const KEN="hokkaido北海道,aomori青森県,iwate岩手県,miyagi宮城県,akita秋田県,yamagata山形県,fukushima福島県,ibaraki茨城県,tochigi栃木県,gunma群馬県,saitama埼玉県,chiba千葉県,tokyo東京都,kanagawa神奈川県,niigata新潟県,toyama富山県,ishikawa石川県,fukui福井県,yamanashi山梨県,nagano長野県,gifu岐阜県,shizuoka静岡県,aichi愛知県,mie三重県,shiga滋賀県,kyoto京都府,osaka大阪府,hyogo兵庫県,nara奈良県,wakayama和歌山県,tottori鳥取県,shimane島根県,okayama岡山県,hiroshima広島県,yamaguchi山口県,tokushima徳島県,kagawa香川県,ehime愛媛県,kochi高知県,fukuoka福岡県,saga佐賀県,nagasaki長崎県,kumamoto熊本県,oita大分県,miyazaki宮崎県,kagoshima鹿児島県,okinawa沖縄県".split(",").map(x=>x.match(/^([a-z]+)(.+)$/).slice(1));
+const UN=["大吉","大吉","大吉","中吉","中吉","中吉","小吉","小吉","吉","吉","吉","末吉"];
+const MIKUJI={
+  旅:["予定より一本早い電車が吉です","遠回りした道で、いい景色に会えます","誘われた旅は、断らないのが吉です","帰りの切符は、ゆっくりめに取りましょう","名前だけ知っていた町に行くと吉です","ひとり旅より、二人旅がよさそうです","雨の日の寄り道に、いいことがあります"],
+  食:["地元の人のおすすめに従うと吉です","おかわりは、遠慮しないのが吉です","駅の売店に、掘り出しものがあります","いつもと違うお雑煮を試すと吉です","のれんが気になった店は、入るべきです","おみやげは、自分の分も買いましょう","朝ごはんを食べに出かけると吉です"],
+  出会い:["出身地の話から、仲よくなれます","久しぶりの人から、連絡が来そうです","聞き役に回ると、いい縁が続きます","はじめましての場に、早めに着くと吉です","となりの席の人と、話が合いそうです","前に会った人と、また会えます","方言がきっかけで、話がはずみます"],
+  学び:["わからないと言える人が、いちばん伸びます","始めるなら、道具より先に手を動かしましょう","昔あきらめたことに、もう一度縁があります","人に教えると、自分がいちばん覚えます","歩きながら考えると、うまくいきます","三日坊主も、十回やれば一か月です","締め切りの前の日は、早く寝るのが吉です"]};
+function fortune(name){
+  let h=2027;for(const c of name.normalize("NFKC").toLowerCase())h=(h*131+c.codePointAt(0))%2147483646;
+  const r=rng(h+1);r();r();r();const pick=a=>a[Math.floor(r()*a.length)];
+  return {un:pick(UN),ken:pick(KEN),li:Object.keys(MIKUJI).map(k=>[k,pick(MIKUJI[k])])};
+}
+$("kuji").onclick=()=>{
+  const f=fortune(made.name);
+  card.innerHTML='<svg class="hako" viewBox="0 0 90 140" aria-label="おみくじを引いています"><path d="M45 3v30" stroke="#d9b27c" stroke-width="5" stroke-linecap="round"/><path d="M12 32l66-3 5 100-76 4z" fill="#d2453f"/><path d="M12 32l66-3 1 12-68 3z" fill="#a9322d"/><path d="M29 52l33-1 1 66-36 2z" fill="#fffdf6"/><text x="45" y="68" text-anchor="middle" font-size="14" fill="#2f3651" font-family="Yuji Syuku,serif"><tspan x="45">お</tspan><tspan x="45" dy="15">み</tspan><tspan x="45" dy="15">く</tspan><tspan x="45" dy="15">じ</tspan></text></svg>';
+  veil.classList.add("show");
+  setTimeout(()=>{if(!veil.classList.contains("show"))return;
+    card.innerHTML=`<div class="mikuji"><h2>二〇二七年　${esc(made.name)}さんの運勢</h2><div class="un">${f.un}</div>${f.li.map(([k,t])=>`<p><b>${k}</b>${t}</p>`).join("")}<p class="en"><b>ご縁のある県</b>${f.ken[1]}</p></div><div class="row"><a href="https://ryuseisajoja.github.io/chiiki-map/#${f.ken[0]}" target="_blank" rel="noopener">${f.ken[1]}をマップで見る</a><button type="button" data-shut>とじる</button></div>`;
+  },reduce.matches?0:1150);
+};
+const reduce=matchMedia("(prefers-reduced-motion:reduce)");
 
 /* ===== みんなの作品 ===== */
 let works=[],sig="",timer=0,req=0,idx=0;
