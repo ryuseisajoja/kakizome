@@ -31,6 +31,7 @@ h1{margin:0;font:400 25px/1.2 var(--fude)}
 .themes button[aria-pressed=true]{background:var(--pick)}
 /* 長押しの選択・コピー・虫めがね、ダブルタップの拡大を止める */
 html{-webkit-text-size-adjust:100%;touch-action:manipulation}
+button,button *,.app,.app *,#big,#big *{touch-action:manipulation}
 body,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input{-webkit-user-select:text;user-select:text}
 .desk,.desk *{touch-action:none}
@@ -329,6 +330,18 @@ const desk=document.querySelector(".desk"),app=document.querySelector(".app");
 ["touchstart","touchmove","touchend"].forEach(t=>desk.addEventListener(t,e=>{if(e.cancelable)e.preventDefault()},{passive:false}));
 ["gesturestart","gesturechange","dblclick"].forEach(t=>app.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 ["contextmenu","selectstart","dragstart"].forEach(t=>app.addEventListener(t,e=>{if(e.target.tagName!=="INPUT")e.preventDefault()}));
+/* ボタンの連打：ダブルタップの拡大を止め、指を離すたびに1回ずつ押したことにする */
+let tap=null;
+document.addEventListener("touchstart",e=>{const t=e.changedTouches[0];tap=e.touches.length===1?{b:e.target.closest("button"),x:t.clientX,y:t.clientY}:null},{passive:true});
+document.addEventListener("touchend",e=>{
+  const el=e.target;if(!e.cancelable||desk.contains(el)||el.closest("input,#done"))return;
+  const b=el.closest("button");
+  if(!b){if(app.contains(el))e.preventDefault();return}
+  e.preventDefault();
+  const t=e.changedTouches[0];
+  if(tap&&tap.b===b&&!b.disabled&&Math.hypot(t.clientX-tap.x,t.clientY-tap.y)<14){if(document.activeElement&&document.activeElement.tagName==="INPUT")document.activeElement.blur();b.click()}
+  tap=null;
+},{passive:false});
 /* マウスのときだけ筆を表示 */
 const brush=$("brush");
 function moveBrush(e){brush.style.display="block";cv.style.cursor="none";brush.style.transform=`translate(${e.clientX-2}px,${e.clientY-148}px)`}
