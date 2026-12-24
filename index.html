@@ -2,177 +2,335 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>みんなの書き初め</title>
-<meta property="og:title" content="みんなの書き初め">
-<meta property="og:description" content="指やマウスで書き初めができます。書いた字はほかの人には送られません。">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>みんなの書き初め｜地域を想う会</title>
+<meta name="description" content="スマホやパソコンで書き初めができます。">
+<meta name="theme-color" content="#b4dbf5">
+<meta property="og:title" content="みんなの書き初め｜地域を想う会">
+<meta property="og:description" content="スマホやパソコンで書き初めができます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{display:flex;flex-direction:column;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));background:#b4dbf5;color:#2f3651;font:15px/1.5 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow:hidden;overscroll-behavior:none}
-h1{margin:0;font-size:20px}
-.themes{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.themes button{height:36px;font-size:14px;padding:0 14px;background:rgba(255,255,255,.7)}
-.themes button[aria-pressed=true]{background:#2f3651;color:#fff}
-.wrap{flex:1;min-height:0;width:100%;display:flex;justify-content:center;align-items:center}
-.paper{position:relative;height:100%;max-width:100%;aspect-ratio:3/4;background:#fffdf7;border-radius:6px;box-shadow:0 6px 20px rgba(60,60,100,.18)}
-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;border-radius:6px}
-.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;width:100%;max-width:560px}
-.bar input{flex:1 1 140px;min-width:0;height:40px;border:1.5px solid #fff;border-radius:999px;padding:0 14px;font:inherit;font-size:16px;background:rgba(255,255,255,.8);color:inherit}
-button{height:40px;border:0;border-radius:999px;padding:0 16px;font:inherit;font-weight:700;background:#fff;color:#2f3651;cursor:pointer}
-button.main{background:#2f3651;color:#fff}
-.sizes button{width:40px;padding:0}
-.sizes button[aria-pressed=true]{background:#2f3651;color:#fff}
-.note{margin:0;font-size:13px;text-align:center}
-.done{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;background:rgba(47,54,81,.85);color:#fff;z-index:5}
-.done.show{display:flex}
-.gal{position:fixed;inset:0;display:none;flex-direction:column;gap:12px;padding:16px;background:#b4dbf5;z-index:6;overflow:auto}
-.gal.show{display:flex}
-.gal h2{margin:0;font-size:22px;display:flex;align-items:center;gap:10px}
-.gal h2 button{margin-left:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
-.grid figure{margin:0;background:#fff;border-radius:8px;padding:8px;box-shadow:0 4px 14px rgba(60,60,100,.15)}
-.grid img{width:100%;display:block;border-radius:4px;cursor:zoom-in}
-.grid figcaption{text-align:center;font-weight:700;margin-top:4px}
-.wait{margin:auto;text-align:center;font-size:20px}
-.big{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(47,54,81,.9);z-index:7}
-.big.show{display:flex}
-.big img{max-width:96vw;max-height:94vh;border-radius:6px}
-.done img{max-width:100%;max-height:70vh;border-radius:6px}
+:root{--ink:#2f3651;--sea:#b4dbf5;--sea2:#9fcff0;--pick:#ffd1de;--shu:#d2453f;--maru:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;--fude:"Yuji Syuku","Hiragino Mincho ProN","Yu Mincho",serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{color:var(--ink);font:700 15px/1.5 var(--maru);background:var(--sea)}
+.sea{background-color:var(--sea);background-image:linear-gradient(rgba(255,255,255,.38) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.38) 1px,transparent 1px);background-size:44px 44px}
+button,input{font:inherit;color:inherit}
+button{min-height:42px;border:0;border-radius:999px;padding:0 16px;background:#fff;cursor:pointer;white-space:nowrap}
+button:disabled{opacity:.6;cursor:default}
+button.main{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid #f58cab;outline-offset:2px}
+h1{margin:0;font:900 22px/1.2 var(--maru)}
+.app{height:100dvh;display:grid;gap:10px;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));grid-template:"head" auto "themes" auto "desk" minmax(0,1fr) "tools" auto "fin" auto / minmax(0,1fr)}
+.head{grid-area:head;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.themes{display:flex;gap:4px;padding:4px;border-radius:24px;background:rgba(255,255,255,.55);justify-self:center;max-width:100%}
+.app .themes{grid-area:themes}
+.themes button{min-height:36px;padding:0 13px;font-size:14px;background:transparent}
+.themes button[aria-pressed=true]{background:var(--pick)}
+/* 机の上：下敷き・半紙・文鎮 */
+.desk{grid-area:desk;container-type:size;display:grid;place-items:center;min-height:0}
+.felt{--w:min(100cqw - 24px,(100cqh - 24px)*.75);position:relative;padding:12px;border-radius:12px;background:#46557f;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px),radial-gradient(rgba(0,0,0,.10) 1px,transparent 1.2px);background-size:5px 5px,7px 7px;box-shadow:0 8px 22px rgba(50,70,120,.28)}
+.paper{position:relative;width:var(--w);aspect-ratio:3/4;container-type:size;background:#fdfbf3;box-shadow:0 1px 5px rgba(20,25,50,.4);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.paper canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#cv{touch-action:none;cursor:crosshair}
+.weight{position:absolute;left:14%;right:14%;top:-7px;height:clamp(13px,3.4cqh,22px);border-radius:4px;background:linear-gradient(#8a93ad,#5b6482 28%,#3c4460 70%,#2b3149);box-shadow:0 4px 6px rgba(20,25,50,.42);pointer-events:none}
+.weight::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:8px;margin:-4px 0 0 -7px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#ffe9a8,#d6a83e)}
+.sign{position:absolute;left:5.5cqw;bottom:4.5cqw;display:flex;flex-direction:column;align-items:center;gap:1.4cqw;pointer-events:none}
+.sign span{writing-mode:vertical-rl;font:400 6cqw/1 var(--fude);color:#1a1a20;letter-spacing:.06em}
+.sign i{width:6.2cqw;height:6.2cqw;display:grid;place-items:center;background:var(--shu);color:#fff;border-radius:.8cqw;font:400 4.3cqw/1 var(--fude)}
+#brush{position:fixed;left:0;top:0;width:96px;height:150px;pointer-events:none;z-index:4;display:none}
+/* 道具 */
+.tools{grid-area:tools;display:flex;justify-content:center;align-items:center;gap:6px}
+.tools>button{padding:0 13px;font-size:14px}
+.sizes{display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.55)}
+.sizes button{width:42px;padding:0;display:grid;place-items:center;background:transparent}
+.sizes button[aria-pressed=true]{background:#fff}
+.sizes i{display:block;border-radius:52% 48% 55% 45%;background:#1a1a20}
+.fin{grid-area:fin;display:flex;gap:8px;width:100%;max-width:520px;justify-self:center}
+.fin input{flex:1;min-width:0;height:46px;border:0;border-radius:999px;padding:0 18px;font-size:16px;background:#fff}
+.fin button{min-height:46px;padding:0 24px}
+/* できあがり */
+.over{position:fixed;inset:0;display:none;z-index:6}
+.over.show{display:flex}
+#done{flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+#done img{min-height:0;max-width:min(100%,520px);max-height:calc(100dvh - 190px);box-shadow:0 8px 24px rgba(50,70,120,.3);-webkit-touch-callout:default}
+#msg{margin:0;text-align:center}
+#msg:empty{display:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+/* みんなの作品：掛け軸 */
+#gal{flex-direction:column;overflow-y:auto;overscroll-behavior:contain;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(30px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.gh{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:22px}
+.gh .themes{order:3}
+.gh>button{margin-left:auto}
+#galBody{flex:1;display:grid}
+.wall{display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:30px 22px}
+.wall .kj{width:calc(50% - 11px);max-width:260px}
+.kj{display:block;width:100%;padding:0;background:none;border-radius:4px;text-align:center;white-space:normal;transition:transform .2s}
+.kj .cord{display:block;width:46%;height:26px;margin:0 auto -2px;background:linear-gradient(to bottom right,transparent 47%,#8a5a4a 48%,#8a5a4a 52%,transparent 53%) left/50% 100% no-repeat,linear-gradient(to top right,transparent 47%,#8a5a4a 48%,#8a5a4a 52%,transparent 53%) right/50% 100% no-repeat}
+.kj .rod{display:block;position:relative;height:9px;border-radius:3px;background:linear-gradient(#a9785f,#7b4f3d)}
+.kj .rod.b{height:13px;margin:0 -7px;border-radius:5px;background:linear-gradient(90deg,#efe2c8 0 9px,transparent 9px calc(100% - 9px),#efe2c8 calc(100% - 9px)),linear-gradient(#a9785f,#7b4f3d)}
+.kj .cloth{display:block;padding:17% 9% 13%;background-color:var(--c);background-image:radial-gradient(circle at 50% 100%,transparent 5px,rgba(255,255,255,.42) 5px 6px,transparent 6px 9px,rgba(255,255,255,.42) 9px 10px,transparent 10px);background-size:20px 10px;box-shadow:0 8px 18px rgba(50,70,120,.24)}
+.kj img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;outline:3px solid rgba(255,255,255,.75)}
+.kj b{display:block;margin-top:12px;font:900 17px/1.3 var(--maru)}
+.wait{margin:auto;font-size:20px;text-align:center}
+#big{align-items:center;justify-content:center;gap:clamp(6px,3vw,40px);padding:12px;z-index:7}
+#big .kj{width:min(calc(100vw - 120px),calc((100dvh - 120px)*.62));cursor:default}
+#big .kj b{font-size:22px}
+#big .nav{flex:none;width:46px;height:46px;padding:0;font-size:20px}
+#big .x{position:absolute;right:max(14px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));z-index:1}
+@media(hover:hover){.wall .kj:hover{transform:translateY(-4px)}}
+/* iPad縦 */
+@media(min-width:700px){.gh .themes{order:0}h1{font-size:28px}.themes button{min-height:42px;padding:0 20px;font-size:16px}.sizes button{width:56px;min-height:46px}.tools{gap:10px}.tools>button{min-height:50px;padding:0 22px;font-size:16px}.wall{gap:44px 46px}.wall .kj{width:clamp(200px,16vw,290px);max-width:none}}
+/* パソコン・iPad横：半紙を真ん中に、道具を右に */
+@media(min-width:700px) and (orientation:landscape){
+  .app{grid-template:"head desk ." minmax(0,1fr) "themes desk tools" auto "x desk fin" minmax(0,1fr) / minmax(150px,1fr) minmax(0,calc((100dvh - 20px)*.76)) minmax(150px,1fr);gap:14px clamp(14px,2.4vw,40px);padding-block:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-bottom))}
+  .head{flex-direction:column;align-items:flex-start;justify-content:flex-start;padding-top:10px}
+  .app .themes{flex-direction:column;justify-self:start;align-self:start;width:100%;max-width:230px}
+  .tools{flex-direction:column;align-items:stretch;width:100%;max-width:220px}
+  .sizes{justify-content:space-between}
+  .fin{flex-direction:column;justify-self:start;max-width:220px;align-self:end;padding-bottom:10px}
+  .fin input{flex:none;width:100%}
+}
+@media(max-height:480px) and (orientation:landscape){h1{font-size:19px}.app{gap:6px 12px}.head{padding-top:0;gap:6px}.themes button,.tools>button,.sizes button,.fin button{min-height:36px}.themes button{font-size:14px}.fin input{height:38px}.tools{flex-direction:row;flex-wrap:wrap;gap:5px}.tools>button{flex:1;padding:0 4px;font-size:13px}.sizes{width:100%}.fin{padding-bottom:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
-<body>
-<h1>書き初め <button type="button" id="openGal" hidden>みんなの作品</button></h1>
-<div class="themes" id="themes"></div>
-<div class="wrap"><div class="paper" id="paper"><canvas id="cv"></canvas></div></div>
-<div class="bar">
-  <input id="name" maxlength="12" placeholder="名前" autocomplete="off">
-  <span class="sizes"><button type="button" data-s=".6">細</button><button type="button" data-s="1" aria-pressed="true">中</button><button type="button" data-s="1.7">太</button></span>
-  <button type="button" id="undo">戻す</button>
-  <button type="button" id="clear">消す</button>
-  <button type="button" class="main" id="save">できた</button>
+<body class="sea">
+<main class="app">
+  <header class="head"><h1>みんなの書き初め</h1><button type="button" id="openGal">作品を見る</button></header>
+  <div class="themes" id="themes" role="group" aria-label="テーマ"></div>
+  <div class="desk"><div class="felt"><div class="paper" id="paper">
+    <canvas id="washi" width="900" height="1200"></canvas>
+    <canvas id="cv" aria-label="半紙"></canvas>
+    <div class="sign" id="sign" hidden><span></span><i></i></div>
+    <div class="weight"></div>
+  </div></div></div>
+  <div class="tools">
+    <div class="sizes" role="group" aria-label="筆の太さ">
+      <button type="button" data-s=".42" aria-label="細い筆" aria-pressed="false"><i style="width:8px;height:8px"></i></button>
+      <button type="button" data-s="1" aria-label="ふつうの筆" aria-pressed="true"><i style="width:17px;height:17px"></i></button>
+      <button type="button" data-s="1.6" aria-label="太い筆" aria-pressed="false"><i style="width:27px;height:27px"></i></button>
+    </div>
+    <button type="button" id="undo">1画もどす</button>
+    <button type="button" id="clear">新しい半紙</button>
+  </div>
+  <div class="fin"><input id="name" maxlength="12" placeholder="名前" aria-label="名前" autocomplete="off"><button type="button" class="main" id="save">できた</button></div>
+</main>
+<svg id="brush" viewBox="0 0 96 150" aria-hidden="true"><path d="M20 112L78 6l12 7-58 106z" fill="#d9b27c"/><path d="M84 9.500l6 3.500-58 106-6-3z" fill="#b98d57"/><path d="M19 111l14 8-3 7-15-8z" fill="#46557f"/><path d="M15 117l15 8c-2 12-13 20-28 24 3-14 5-25 13-32z" fill="#1a1a20"/></svg>
+<div class="over sea" id="done" role="dialog" aria-label="できあがり">
+  <img id="out" alt="書いた書き初め"><p id="msg" aria-live="polite"></p>
+  <div class="row"><button type="button" class="main" id="submit">提出する</button><button type="button" id="share">画像を保存</button><button type="button" id="back">書き直す</button></div>
 </div>
-<p class="note">書いている途中の字は、ほかの人には見えません。「提出する」を押すと、みんなの作品に並びます。</p>
-<div class="done" id="done">
-  <img id="out" alt="書き初めの画像">
-  <p class="note" id="msg">スマホは画像を長押しで保存できます。発表のときにZoomのチャットに貼るか、画面共有してください。</p>
-  <div class="bar"><button type="button" class="main" id="submit" hidden>提出する</button><button type="button" id="share">保存・送る</button><button type="button" id="back">書き直す</button></div>
+<div class="over sea" id="gal" role="dialog" aria-label="みんなの作品">
+  <div class="gh"><h1>みんなの書き初め</h1><div class="themes" id="galThemes" role="group" aria-label="テーマ"></div><button type="button" id="closeGal">書くページへ</button></div>
+  <div id="galBody"></div>
 </div>
-<div class="gal" id="gal"><h2>みんなの書き初め<button type="button" id="closeGal">閉じる</button></h2><div class="themes" id="galThemes"></div><div id="galBody"></div></div>
-<div class="big" id="big"><img id="bigImg" alt=""></div>
+<div class="over sea" id="big" role="dialog" aria-label="作品を大きく表示"><button type="button" class="x" id="bigX">閉じる</button><button type="button" class="nav" id="prev" aria-label="前の作品">←</button><div id="bigBody"></div><button type="button" class="nav" id="next" aria-label="次の作品">→</button></div>
 <script>
 {
-/* 作品を集めるときは、Apps ScriptのウェブアプリURLを入れる */
-const THEMES=["2027年の一文字","2027年に行きたい地域","テスト"];
-let theme=THEMES[0],galTheme=THEMES[0];
-const CODE={"2027年の一文字":"一字","2027年に行きたい地域":"地域","テスト":"テスト"};
-const tbtn=(el,cur,fn)=>{el.innerHTML=THEMES.map(t=>`<button type="button" aria-pressed="${t===cur}">${t}</button>`).join("");el.onclick=e=>{const b=e.target.closest("button");if(b)fn(b.textContent)}};
 const GAS_URL="https://script.google.com/macros/s/AKfycbw9ySk00osz0NwsMU0e6Mi6PDUj4HrPbY30wBgm5OZJhzpoLyrZSw0cyWFPonjsTOKt/exec";
-const cv=document.getElementById("cv"),ctx=cv.getContext("2d"),paper=document.getElementById("paper");
-let strokes=[],cur=null,size=1,dpr=1;
+/* code は保存するファイル名の先頭に付く目印。これでテーマごとに分けている */
+const THEMES=[{t:"2027年の一文字",s:"一文字",code:"一字"},{t:"2027年に行きたい地域",s:"行きたい地域",code:"地域"},{t:"テスト",s:"テスト",code:"テスト"}];
+const CLOTH=["#ffa9c2","#8fd3f0","#ffdb7a","#8fdcb0","#c7b2ff","#ffb784","#86dccf","#ffa594"];
+const INK="#17171c";
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const rng=s=>()=>(s=s*16807%2147483647)/2147483647;
+let theme=THEMES[0],galTheme=THEMES[0],size=1;
+
+/* ===== 半紙 ===== */
+{
+  const w=$("washi"),c=w.getContext("2d"),r=rng(47);
+  c.fillStyle="#fdfbf3";c.fillRect(0,0,900,1200);
+  for(let i=0;i<9000;i++){c.fillStyle=r()<.5?"rgba(150,135,95,.05)":"rgba(255,255,255,.55)";c.fillRect(r()*900,r()*1200,1+r()*2,1+r()*2)}
+  for(let i=0;i<420;i++){
+    const x=r()*900,y=r()*1200,a=r()*6.28,l=12+r()*46;
+    c.strokeStyle=r()<.6?"rgba(165,148,105,.13)":"rgba(255,255,255,.8)";c.lineWidth=.5+r()*.8;
+    c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+Math.cos(a)*l*.5+r()*8,y+Math.sin(a)*l*.5+r()*8,x+Math.cos(a)*l,y+Math.sin(a)*l);c.stroke();
+  }
+}
+
+/* ===== 筆 =====
+   穂先を46本の毛の束として描く。速く動かすほど細くなり、墨の少ない毛から先にかすれる */
+const cv=$("cv"),ctx=cv.getContext("2d"),HAIRS=46;
+const drafts={};
+THEMES.forEach(t=>{let d=null;try{d=JSON.parse(store.get("kakizome-"+t.code))}catch(e){}drafts[t.code]=Array.isArray(d)?d:[]});
+const strokes=()=>drafts[theme.code];
+const keep=()=>store.set("kakizome-"+theme.code,JSON.stringify(strokes().map(s=>({s:s.s,p:s.p.map(q=>q.map(n=>+n.toFixed(4)))}))));
+const hairCache={};
+function hairs(seed){
+  if(hairCache[seed])return hairCache[seed];
+  const r=rng(seed),h=[];
+  for(let i=0;i<HAIRS;i++){const a=i*2.39996,d=Math.sqrt((i+.5)/HAIRS)*(.93+r()*.1);h.push([Math.cos(a)*d,Math.sin(a)*d,.12+r()*.88])}
+  return hairCache[seed]=h;
+}
+/* 点 = [x, y, 太さ, かすれ具合]（すべて半紙の幅を1とした値） */
+function seg(c,s,i,W){
+  const p=s.p,a=p[Math.max(0,i-2)],b=p[i-1],d=p[i],h=hairs(s.s);
+  const x0=(a[0]+b[0])/2,y0=(a[1]+b[1])/2,x1=(b[0]+d[0])/2,y1=(b[1]+d[1])/2,w0=(a[2]+b[2])/4,w1=(b[2]+d[2])/4,wb=b[2]/2;
+  c.lineWidth=Math.max(.6,d[2]*W*.2);c.beginPath();
+  for(const q of h){
+    if(q[2]<d[3])continue;
+    const k=.86;
+    c.moveTo((x0+q[0]*w0*k)*W,(y0+q[1]*w0*k)*W);
+    c.quadraticCurveTo((b[0]+q[0]*wb*k)*W,(b[1]+q[1]*wb*k)*W,(x1+q[0]*w1*k)*W,(y1+q[1]*w1*k)*W);
+  }
+  c.stroke();
+}
+function dab(c,s,q,W){
+  /* 筆を置いた形：右上から入る、少しつぶれたしずく形 */
+  const r=q[2]*W/2;if(r<.4)return;
+  c.save();c.translate(q[0]*W,q[1]*W);c.rotate(-.75);c.beginPath();c.ellipse(0,0,r*1.12,r*.8,0,0,7);c.fill();c.restore();
+}
+function ready(c){c.strokeStyle=c.fillStyle=INK;c.lineCap="round";c.lineJoin="round"}
+function drawStroke(c,s,W){
+  ready(c);dab(c,s,s.p[0],W);
+  for(let i=1;i<s.p.length;i++)seg(c,s,i,W);
+  const e=s.p[s.p.length-1];if(s.p.length>1&&e[3]<.3)dab(c,s,e,W);
+}
+function redraw(){ctx.clearRect(0,0,cv.width,cv.height);strokes().forEach(s=>drawStroke(ctx,s,cv.width))}
 function fit(){
-  dpr=Math.min(2,devicePixelRatio||1);
-  const r=paper.getBoundingClientRect();
-  cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);
-  redraw();
+  const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),w=Math.round(r.width*d),h=Math.round(r.height*d);
+  if(!w||(cv.width===w&&cv.height===h))return;
+  cv.width=w;cv.height=h;redraw();
 }
-function seg(s,i,W){
-  const a=s.p[i-1],b=s.p[i];
-  ctx.lineWidth=b.w*W;ctx.beginPath();ctx.moveTo(a.x*W,a.y*W);ctx.lineTo(b.x*W,b.y*W);ctx.stroke();
-}
-function drawStroke(s,W){
-  ctx.strokeStyle="#1d1d22";ctx.fillStyle="#1d1d22";ctx.lineCap="round";ctx.lineJoin="round";
-  const p0=s.p[0];ctx.beginPath();ctx.arc(p0.x*W,p0.y*W,p0.w*W*.42,0,7);ctx.fill();
-  for(let i=1;i<s.p.length;i++)seg(s,i,W);
-}
-function redraw(){
-  ctx.clearRect(0,0,cv.width,cv.height);
-  strokes.forEach(s=>drawStroke(s,cv.width));
-}
-function pt(e){const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.width}}
+let cur=null,pid=null,last=null,run=0,penAt=-1e9;
+const at=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.width]};
 cv.addEventListener("pointerdown",e=>{
-  cv.setPointerCapture(e.pointerId);
-  const p=pt(e);p.w=.028*size;p.t=performance.now();
-  cur={p:[p]};strokes.push(cur);drawStroke(cur,cv.width);
+  if(cur||e.button>0)return;
+  if(e.pointerType==="pen")penAt=performance.now();
+  else if(e.pointerType==="touch"&&performance.now()-penAt<8000)return; /* ペンで書いているときの手のひらを無視 */
+  e.preventDefault();if(document.activeElement)document.activeElement.blur();
+  try{cv.setPointerCapture(e.pointerId)}catch(x){}
+  pid=e.pointerId;run=0;const [x,y]=at(e);
+  cur={s:1+Math.floor(Math.random()*9999),p:[[x,y,.066*size,0]]};last={t:e.timeStamp,v:0};
+  strokes().push(cur);ready(ctx);dab(ctx,cur,cur.p[0],cv.width);
 });
 cv.addEventListener("pointermove",e=>{
-  if(!cur)return;
-  const p=pt(e),q=cur.p[cur.p.length-1],now=performance.now();
-  const d=Math.hypot(p.x-q.x,p.y-q.y);if(d<.002)return;
-  const v=d/Math.max(8,now-q.t)*1000;
-  const pr=e.pressure&&e.pointerType==="pen"?.4+e.pressure:1;
-  const target=Math.max(.011,Math.min(.04,.036-v*.009))*size*pr;
-  p.w=q.w+(target-q.w)*.35;p.t=now;cur.p.push(p);
-  seg(cur,cur.p.length-1,cv.width);
+  if(e.pointerType==="mouse")moveBrush(e);
+  if(!cur||e.pointerId!==pid)return;
+  if(e.pointerType==="pen")penAt=performance.now();
+  const ev=e.getCoalescedEvents?e.getCoalescedEvents():[];
+  (ev.length?ev:[e]).forEach(m=>{
+    const [x,y]=at(m),q=cur.p[cur.p.length-1],d=Math.hypot(x-q[0],y-q[1]);
+    if(d<.004)return;
+    const dt=Math.max(4,m.timeStamp-last.t);
+    last.v+=(Math.min(6,d/dt*1000)-last.v)*.3;last.t=m.timeStamp;run+=d;
+    const pr=m.pointerType==="pen"&&m.pressure?.45+m.pressure*1.1:1;
+    const goal=Math.max(.034,.088-last.v*.013)*size*pr,w=q[2]+(goal-q[2])*Math.min(.3,d*9);
+    const dry=Math.max(0,Math.min(.72,(last.v-1.1)*.2+(run/size-.9)*.25));
+    cur.p.push([x,y,w,q[3]+(dry-q[3])*.25]);
+    ready(ctx);seg(ctx,cur,cur.p.length-1,cv.width);
+  });
 });
-const end=()=>{
-  if(!cur)return;
-  const n=cur.p.length;
-  for(let i=Math.max(1,n-4);i<n;i++)cur.p[i].w*=.8;
-  cur=null;redraw();
-};
-cv.addEventListener("pointerup",end);cv.addEventListener("pointercancel",end);
-document.querySelectorAll(".sizes button").forEach(b=>b.onclick=()=>{size=+b.dataset.s;document.querySelectorAll(".sizes button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
-document.getElementById("undo").onclick=()=>{strokes.pop();redraw()};
-document.getElementById("clear").onclick=()=>{if(strokes.length){strokes=[];redraw()}};
-let blob=null;
-document.getElementById("save").onclick=()=>{
-  const W=1200,H=1600,o=document.createElement("canvas");o.width=W;o.height=H;
-  const c=o.getContext("2d");c.fillStyle="#fffdf7";c.fillRect(0,0,W,H);
-  c.drawImage(cv,0,0,W,H);
-  const nm=document.getElementById("name").value.trim();
-  c.fillStyle="#9a8f7a";c.font='700 36px "Zen Maru Gothic",sans-serif';c.textAlign="left";c.fillText(theme,48,80);
-  if(nm){c.fillStyle="#1d1d22";c.font='700 54px "Zen Maru Gothic",sans-serif';c.textAlign="right";
-    [...nm].forEach((ch,i)=>c.fillText(ch,W-70,H-90-(nm.length-1-i)*62));
-    c.fillStyle="#c8323c";c.fillRect(W-122,H-72,56,56);c.fillStyle="#fff";c.font='700 30px sans-serif';c.textAlign="center";c.fillText([...nm][0],W-94,H-33)}
-  const url=o.toDataURL("image/png");
-  document.getElementById("out").src=url;document.getElementById("done").classList.add("show");
-  fetch(url).then(r=>r.blob()).then(x=>blob=x).catch(()=>{});
-};
-document.getElementById("back").onclick=()=>document.getElementById("done").classList.remove("show");
-document.getElementById("share").onclick=async()=>{
-  if(!blob){const a=document.createElement("a");a.href=document.getElementById("out").src;a.download="kakizome.png";a.click();return}
-  const f=new File([blob],"kakizome.png",{type:"image/png"});
-  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){return}
-  const a=document.createElement("a");a.href=document.getElementById("out").src;a.download="kakizome.png";a.click();
-};
-new ResizeObserver(fit).observe(paper);
-const $=id=>document.getElementById(id);
-let jpeg="";
-if(GAS_URL){$("submit").hidden=false;$("openGal").hidden=false}
-const _save=$("save").onclick;
-$("save").onclick=()=>{_save();const o=document.createElement("canvas");o.width=600;o.height=800;const c=o.getContext("2d");const im=new Image();im.onload=()=>{c.drawImage(im,0,0,600,800);jpeg=o.toDataURL("image/jpeg",.85)};im.src=$("out").src;$("submit").disabled=false;$("submit").textContent="提出する"};
-$("submit").onclick=async()=>{
-  const nm=$("name").value.trim();
-  if(!nm){$("msg").textContent="名前を入れてから提出してください。";return}
-  if(!jpeg)return;
-  $("submit").disabled=true;$("submit").textContent="送信中…";
-  try{
-    const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({name:CODE[theme]+"_"+nm,img:jpeg,theme})});
-    const j=await r.json();if(!j.ok)throw 0;
-    $("submit").textContent="提出しました";$("msg").textContent="提出できました。「みんなの作品」で一覧に出ます。書き直したら、もう一度提出すると新しい方に入れ替わります。";
-  }catch(e){$("submit").disabled=false;$("submit").textContent="もう一度提出";$("msg").textContent="うまく送れませんでした。電波を確認して、もう一度押してください。"}
-};
-let timer=0;
-const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-async function loadGal(){
-  try{
-    const j=await (await fetch(GAS_URL+"?theme="+encodeURIComponent(galTheme)+"&t="+Date.now())).json();
-    const pre=CODE[galTheme]+"_";
-    j.items=(j.items||[]).map(x=>{const m=String(x.name).match(/^(一字|地域|テスト)_(.*)$/);return m?{...x,code:m[1],name:m[2]}:{...x,code:"テスト"}}).filter(x=>x.code+"_"===pre);
-    if(!j.items.length){$("galBody").innerHTML='<p class="wait">まだ作品がありません</p>';timer=setTimeout(loadGal,5000);return}
-    $("galBody").innerHTML=`<div class="grid">${j.items.map(x=>`<figure><img src="${esc(x.img)}" alt="${esc(x.name)}の書き初め"><figcaption>${esc(x.name)}</figcaption></figure>`).join("")}</div>`;
-    timer=setTimeout(loadGal,15000);
-  }catch(e){$("galBody").innerHTML='<p class="wait">読み込めませんでした。少しして開き直してください。</p>'}
+function lift(e){
+  if(!cur||(e&&e.pointerId!==pid))return;
+  const p=cur.p,n=p.length;
+  if(n>5&&last.v>.9&&e&&e.timeStamp-last.t<70){ /* はらい：最後を細くする */
+    let len=0,i=n-1;while(i>1&&len<.13*Math.max(.6,size)){len+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);i--}
+    for(let k=i;k<n;k++){const u=(k-i)/(n-1-i);p[k][2]*=1-u*.93;p[k][3]=Math.max(p[k][3],.31*u)}
+  }else if(n>3){p.push([p[n-1][0]+.0005,p[n-1][1]+.0005,p[n-1][2]*.98,0])} /* とめ */
+  cur=null;pid=null;redraw();keep();
 }
-$("openGal").onclick=()=>{$("gal").classList.add("show");$("galBody").innerHTML='<p class="wait">読み込み中…</p>';loadGal()};
-$("closeGal").onclick=()=>{$("gal").classList.remove("show");clearTimeout(timer)};
-$("galBody").onclick=e=>{if(e.target.tagName==="IMG"){$("bigImg").src=e.target.src;$("big").classList.add("show")}};
-$("big").onclick=()=>$("big").classList.remove("show");
-const drawThemes=()=>{tbtn($("themes"),theme,t=>{theme=t;drawThemes()});tbtn($("galThemes"),galTheme,t=>{galTheme=t;drawThemes();clearTimeout(timer);$("galBody").innerHTML='<p class="wait">読み込み中…</p>';loadGal()})};
-drawThemes();
-if(location.hash==="#gallery"&&GAS_URL)$("openGal").click();
+cv.addEventListener("pointerup",lift);cv.addEventListener("pointercancel",lift);
+/* マウスのときだけ筆を表示 */
+const brush=$("brush");
+function moveBrush(e){brush.style.display="block";cv.style.cursor="none";brush.style.transform=`translate(${e.clientX-2}px,${e.clientY-148}px)`}
+cv.addEventListener("pointerleave",()=>{brush.style.display="none"});
+document.querySelectorAll(".sizes button").forEach(b=>b.onclick=()=>{size=+b.dataset.s;document.querySelectorAll(".sizes button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+$("undo").onclick=()=>{strokes().pop();redraw();keep()};
+$("clear").onclick=()=>{drafts[theme.code]=[];redraw();keep()};
+
+/* ===== 名前と落款 ===== */
+const nm=()=>$("name").value.trim();
+function sign(){const n=nm(),g=$("sign");g.hidden=!n;g.style.display=n?"":"none";g.children[0].textContent=n;g.children[1].textContent=[...n][0]||""}
+$("name").value=store.get("kakizome-name")||"";sign();
+$("name").addEventListener("input",()=>{sign();store.set("kakizome-name",nm())});
+
+/* ===== できた ===== */
+let made=null;
+async function compose(){
+  const W=1200,H=1600,o=document.createElement("canvas"),c=o.getContext("2d"),k=document.createElement("canvas"),kc=k.getContext("2d"),n=nm();
+  o.width=k.width=W;o.height=k.height=H;
+  if(n)try{await Promise.race([document.fonts.load('72px "Yuji Syuku"',n),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+  c.drawImage($("washi"),0,0,W,H);
+  strokes().forEach(s=>drawStroke(kc,s,W));
+  c.save();c.shadowColor="rgba(25,25,45,.5)";c.shadowBlur=7;c.drawImage(k,0,0);c.restore(); /* にじみ */
+  if(n){
+    const ch=[...n],f=72,x=.055*W+37,b=H-.045*W-74-17;
+    c.font=`${f}px "Yuji Syuku","Hiragino Mincho ProN","Yu Mincho",serif`;c.textAlign="center";c.textBaseline="middle";c.fillStyle=INK;
+    ch.forEach((t,i)=>{const y=b-(ch.length-1-i)*76-38;c.save();c.translate(x,y);if(/[ー〜~\-－―]/.test(t))c.rotate(Math.PI/2);c.fillText(t,0,0);c.restore()});
+    c.fillStyle="#d2453f";c.beginPath();c.rect(x-37,b+17,74,74);c.fill();
+    c.fillStyle="#fff";c.font='52px "Yuji Syuku","Hiragino Mincho ProN",serif';c.fillText(ch[0],x,b+55);
+  }
+  const s=document.createElement("canvas");s.width=750;s.height=1000;s.getContext("2d").drawImage(o,0,0,750,1000);
+  return {theme,name:n,png:o.toDataURL("image/png"),jpg:s.toDataURL("image/jpeg",.86)};
+}
+$("save").onclick=async()=>{
+  if(!strokes().length)return;
+  if(!nm()){$("name").focus();$("name").placeholder="名前を入れてください";return}
+  $("save").disabled=true;
+  try{made=await compose()}finally{$("save").disabled=false}
+  $("out").src=made.png;$("msg").textContent="";$("submit").disabled=false;$("submit").textContent="提出する";$("submit").onclick=submit;$("done").classList.add("show");
+};
+$("back").onclick=()=>$("done").classList.remove("show");
+async function submit(){
+  const b=$("submit"),m=made;b.disabled=true;b.textContent="送っています…";$("msg").textContent="";
+  try{
+    const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({name:m.theme.code+"_"+m.name,img:m.jpg,theme:m.theme.t})});
+    if(!(await r.json()).ok)throw 0;
+    $("msg").textContent="提出できました！";b.disabled=false;b.textContent="作品を見る";
+    b.onclick=()=>{$("done").classList.remove("show");galTheme=m.theme;openGal()};
+  }catch(e){b.disabled=false;b.textContent="もう一度送る";$("msg").textContent="うまく送れませんでした。電波を確認して、もう一度押してください。"}
+}
+$("share").onclick=async()=>{
+  try{
+    const f=new File([await (await fetch(made.png)).blob()],"kakizome.png",{type:"image/png"});
+    if(matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}
+  }catch(e){if(e&&e.name==="AbortError")return}
+  const a=document.createElement("a");a.href=made.png;a.download="kakizome.png";a.click();
+};
+
+/* ===== みんなの作品 ===== */
+let works=[],sig="",timer=0,req=0,idx=0;
+const kj=(x,i,tag)=>`<${tag} class="kj"${tag==="button"?` type="button" data-i="${i}"`:""} style="--c:${CLOTH[i%CLOTH.length]}"><span class="cord"></span><span class="rod"></span><span class="cloth"><img src="${esc(x.img)}" alt="${esc(x.name)}の書き初め"></span><span class="rod b"></span><b>${esc(x.name)}</b></${tag}>`;
+const wait=t=>{$("galBody").innerHTML=`<p class="wait">${t}</p>`};
+async function loadGal(){
+  clearTimeout(timer);const my=++req;let next=15000;
+  try{
+    const j=await (await fetch(GAS_URL+"?theme="+encodeURIComponent(galTheme.t)+"&t="+Date.now())).json();
+    if(my!==req)return;
+    /* 目印のない古い作品は「テスト」に入れる */
+    works=(j.items||[]).map(x=>{const m=String(x.name).match(/^(一字|地域|テスト)_(.*)$/);return {img:x.img,name:m?m[2]:x.name,code:m?m[1]:"テスト"}}).filter(x=>x.code===galTheme.code);
+    const s=galTheme.code+works.map(x=>x.name+x.img.length).join("|");
+    if(s!==sig){sig=s;if(works.length)$("galBody").innerHTML=`<div class="wall">${works.map((x,i)=>kj(x,i,"button")).join("")}</div>`;else{wait("まだ作品がありません");next=5000}}
+  }catch(e){if(my!==req)return;if(!works.length){sig="";wait("読み込めませんでした。少し待つと、もう一度読み込みます。")}}
+  timer=setTimeout(loadGal,next);
+}
+function startGal(){works=[];sig="";wait("読み込んでいます…");loadGal()}
+function openGal(){$("gal").classList.add("show");themesUI();startGal()}
+$("openGal").onclick=()=>{galTheme=theme;openGal()};
+$("closeGal").onclick=()=>{$("gal").classList.remove("show");clearTimeout(timer);req++;if(location.hash)history.replaceState(null,"",location.pathname)};
+let bigList=[];
+function showBig(i){idx=(i+bigList.length)%bigList.length;$("bigBody").innerHTML=kj(bigList[idx],idx,"div");$("prev").style.visibility=$("next").style.visibility=bigList.length>1?"":"hidden"}
+$("galBody").onclick=e=>{const b=e.target.closest(".kj");if(b){bigList=works.slice();showBig(+b.dataset.i);$("big").classList.add("show")}};
+$("prev").onclick=()=>showBig(idx-1);$("next").onclick=()=>showBig(idx+1);$("bigX").onclick=()=>$("big").classList.remove("show");
+addEventListener("keydown",e=>{
+  if($("big").classList.contains("show")){if(e.key==="ArrowRight")showBig(idx+1);if(e.key==="ArrowLeft")showBig(idx-1);if(e.key==="Escape")$("bigX").click()}
+  else if(e.key==="Escape"&&$("gal").classList.contains("show"))$("closeGal").click();
+});
+
+function themesUI(){
+  [[$("themes"),theme],[$("galThemes"),galTheme]].forEach(([el,c])=>{el.innerHTML=THEMES.map((t,i)=>`<button type="button" data-i="${i}" aria-label="${t.t}" aria-pressed="${t===c}">${t.s}</button>`).join("")});
+}
+$("themes").onclick=e=>{const b=e.target.closest("button");if(b){theme=THEMES[+b.dataset.i];themesUI();redraw()}};
+$("galThemes").onclick=e=>{const b=e.target.closest("button");if(b){galTheme=THEMES[+b.dataset.i];themesUI();startGal()}};
+themesUI();
+new ResizeObserver(fit).observe($("paper"));fit();
+if(location.hash==="#gallery")openGal();
 }
 </script>
 </body>
