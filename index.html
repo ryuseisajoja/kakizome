@@ -66,6 +66,7 @@ button.main{background:#2f3651;color:#fff}
 /* 作品を集めるときは、Apps ScriptのウェブアプリURLを入れる */
 const THEMES=["2027年の一文字","2027年に行きたい地域","テスト"];
 let theme=THEMES[0],galTheme=THEMES[0];
+const CODE={"2027年の一文字":"一字","2027年に行きたい地域":"地域","テスト":"テスト"};
 const tbtn=(el,cur,fn)=>{el.innerHTML=THEMES.map(t=>`<button type="button" aria-pressed="${t===cur}">${t}</button>`).join("");el.onclick=e=>{const b=e.target.closest("button");if(b)fn(b.textContent)}};
 const GAS_URL="https://script.google.com/macros/s/AKfycbw9ySk00osz0NwsMU0e6Mi6PDUj4HrPbY30wBgm5OZJhzpoLyrZSw0cyWFPonjsTOKt/exec";
 const cv=document.getElementById("cv"),ctx=cv.getContext("2d"),paper=document.getElementById("paper");
@@ -148,7 +149,7 @@ $("submit").onclick=async()=>{
   if(!jpeg)return;
   $("submit").disabled=true;$("submit").textContent="送信中…";
   try{
-    const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({name:nm,img:jpeg,theme})});
+    const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({name:CODE[theme]+"_"+nm,img:jpeg,theme})});
     const j=await r.json();if(!j.ok)throw 0;
     $("submit").textContent="提出しました";$("msg").textContent="提出できました。「みんなの作品」で一覧に出ます。書き直したら、もう一度提出すると新しい方に入れ替わります。";
   }catch(e){$("submit").disabled=false;$("submit").textContent="もう一度提出";$("msg").textContent="うまく送れませんでした。電波を確認して、もう一度押してください。"}
@@ -158,6 +159,8 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 async function loadGal(){
   try{
     const j=await (await fetch(GAS_URL+"?theme="+encodeURIComponent(galTheme)+"&t="+Date.now())).json();
+    const pre=CODE[galTheme]+"_";
+    j.items=(j.items||[]).map(x=>{const m=String(x.name).match(/^(一字|地域|テスト)_(.*)$/);return m?{...x,code:m[1],name:m[2]}:{...x,code:"テスト"}}).filter(x=>x.code+"_"===pre);
     if(!j.items.length){$("galBody").innerHTML='<p class="wait">まだ作品がありません</p>';timer=setTimeout(loadGal,5000);return}
     $("galBody").innerHTML=`<div class="grid">${j.items.map(x=>`<figure><img src="${esc(x.img)}" alt="${esc(x.name)}の書き初め"><figcaption>${esc(x.name)}</figcaption></figure>`).join("")}</div>`;
     timer=setTimeout(loadGal,15000);
