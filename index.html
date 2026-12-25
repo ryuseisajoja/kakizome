@@ -40,8 +40,8 @@ input::selection{background:#ffd1de}
 #out{-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
 /* 机の上：下敷き・半紙・文鎮 */
 .desk{grid-area:desk;container-type:size;display:grid;place-items:center;min-height:0}
-.felt{--w:min(100cqw - 24px,(100cqh - 24px)*.75);position:relative;padding:12px;border-radius:12px;background:#46557f;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px),radial-gradient(rgba(0,0,0,.10) 1px,transparent 1.2px);background-size:5px 5px,7px 7px;box-shadow:0 8px 22px rgba(50,70,120,.28)}
-.paper{position:relative;width:var(--w);aspect-ratio:3/4;container-type:size;background:#fdfbf3;box-shadow:0 1px 5px rgba(20,25,50,.4);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.felt{--w:min(100cqw - 24px,(100cqh - 24px)/var(--h,1.3333));position:relative;padding:12px;border-radius:12px;background:#46557f;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px),radial-gradient(rgba(0,0,0,.10) 1px,transparent 1.2px);background-size:5px 5px,7px 7px;box-shadow:0 8px 22px rgba(50,70,120,.28)}
+.paper{position:relative;width:var(--w);aspect-ratio:1/var(--h,1.3333);container-type:size;background:#fdfbf3;box-shadow:0 1px 5px rgba(20,25,50,.4);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .paper canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #cv{touch-action:none;cursor:crosshair}
 .weight{position:absolute;left:14%;right:14%;top:-7px;height:clamp(13px,3.4cqh,22px);border-radius:4px;background:linear-gradient(#8a93ad,#5b6482 28%,#3c4460 70%,#2b3149);box-shadow:0 4px 6px rgba(20,25,50,.42);pointer-events:none}
@@ -188,6 +188,24 @@ h1{white-space:nowrap}
   .sizes{margin:0;width:100%}.sizes button,.sizes button[aria-pressed=true]{height:92px}.sizes svg{height:90px}
   .tools{gap:6px}.tools>button{min-height:38px}.fin input{height:40px;font-size:18px}.fin button{min-height:40px;font-size:19px}
 }
+/* 絵馬 */
+[hidden]{display:none!important}
+.paper.ema{background:none;box-shadow:none}.paper.ema .weight{display:none}
+.paper.ema #washi{filter:drop-shadow(0 3px 5px rgba(20,25,50,.45))}
+.paper.ema #cv,.ema #out,.em .pic{clip-path:polygon(50% 0,100% 23.26%,100% 100%,0 100%,0 23.26%)}
+.paper.ema .sign{gap:1cqw}.paper.ema .sign span{font-size:4.5cqw}.paper.ema .sign i{width:4.65cqw;height:4.65cqw;font-size:3.2cqw}
+.pic{display:block;position:relative}
+.pic canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity .5s}.pic canvas.off{opacity:0}
+.kj.em img{aspect-ratio:1/.86;outline:0}
+.em .himo{display:block;position:relative;z-index:1;width:26%;aspect-ratio:1/1.1;margin:-4px auto -11%;background:linear-gradient(to bottom right,transparent 46%,#d2453f 47%,#d2453f 53%,transparent 54%) left/50% 100% no-repeat,linear-gradient(to top right,transparent 46%,#d2453f 47%,#d2453f 53%,transparent 54%) right/50% 100% no-repeat;transform:scaleY(-1)}
+.em .rod{height:13px;border-radius:0}
+.wall .em .rod{margin:0 -12px}
+.wall .kj.em{margin-top:0;max-width:300px}
+#big .em{width:min(calc(100vw - 120px),calc((100dvh - 150px)*.86))}
+#big .x.l{right:auto;left:max(14px,env(safe-area-inset-left))}
+@media(max-width:699px){.themes{gap:6px}.themes button,.themes button[aria-pressed=true]{padding:0 8px 0 19px;font-size:16px}.themes button::before{left:7px}}
+@media(min-width:700px){.wall .em .rod{margin:0 -24px}}
+@media(min-width:700px) and (orientation:landscape){.app .themes{gap:clamp(5px,.9vw,14px)}.app .themes button{width:clamp(40px,3.9vw,52px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}#maru.on path,.mikuji,.hako{animation:none}#maru.on path{stroke-dashoffset:0}}
 </style>
 </head>
@@ -235,12 +253,12 @@ h1{white-space:nowrap}
   <div class="maku" aria-hidden="true"></div><div class="gh"><h1>みんなの書き初め</h1><div class="themes" id="galThemes" role="group" aria-label="テーマ"></div><button type="button" id="closeGal">書くページへ</button></div>
   <div id="galBody"></div>
 </div>
-<div class="over sea" id="big" role="dialog" aria-label="作品を大きく表示"><button type="button" class="x" id="bigX">閉じる</button><button type="button" class="nav" id="prev" aria-label="前の作品">←</button><div id="bigBody"></div><button type="button" class="nav" id="next" aria-label="次の作品">→</button></div>
+<div class="over sea" id="big" role="dialog" aria-label="作品を大きく表示"><button type="button" class="x l" id="again">もう一度見る</button><button type="button" class="x" id="bigX">閉じる</button><button type="button" class="nav" id="prev" aria-label="前の作品">←</button><div id="bigBody"></div><button type="button" class="nav" id="next" aria-label="次の作品">→</button></div>
 <script>
 {
 const GAS_URL="https://script.google.com/macros/s/AKfycbw9ySk00osz0NwsMU0e6Mi6PDUj4HrPbY30wBgm5OZJhzpoLyrZSw0cyWFPonjsTOKt/exec";
 /* code は保存するファイル名の先頭に付く目印。これでテーマごとに分けている */
-const THEMES=[{t:"2027年の一文字",s:"一文字",code:"一字"},{t:"2027年に行きたい地域",s:"行きたい地域",code:"地域"},{t:"テスト",s:"テスト",code:"テスト"}];
+const THEMES=[{t:"2027年の一文字",s:"一文字",code:"一字"},{t:"2027年に行きたい地域",s:"行きたい地域",code:"地域"},{t:"2027年の願いごと",s:"絵馬",code:"絵馬",ema:1},{t:"テスト",s:"テスト",code:"テスト"}];
 const CLOTH=["#ffa9c2","#8fd3f0","#ffdb7a","#8fdcb0","#c7b2ff","#ffb784","#86dccf","#ffa594"];
 const INK="#17171c";
 const $=id=>document.getElementById(id);
@@ -249,16 +267,48 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 const rng=s=>()=>(s=s*16807%2147483647)/2147483647;
 let theme=THEMES[0],galTheme=THEMES[0],size=1;
 
-/* ===== 半紙 ===== */
-{
-  const w=$("washi"),c=w.getContext("2d"),r=rng(47);
-  c.fillStyle="#fdfbf3";c.fillRect(0,0,900,1200);
-  for(let i=0;i<9000;i++){c.fillStyle=r()<.5?"rgba(150,135,95,.05)":"rgba(255,255,255,.55)";c.fillRect(r()*900,r()*1200,1+r()*2,1+r()*2)}
-  for(let i=0;i<420;i++){
-    const x=r()*900,y=r()*1200,a=r()*6.28,l=12+r()*46;
-    c.strokeStyle=r()<.6?"rgba(165,148,105,.13)":"rgba(255,255,255,.8)";c.lineWidth=.5+r()*.8;
-    c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+Math.cos(a)*l*.5+r()*8,y+Math.sin(a)*l*.5+r()*8,x+Math.cos(a)*l,y+Math.sin(a)*l);c.stroke();
+/* ===== 半紙と絵馬 =====
+   h は、幅を1としたときの高さ */
+const high=t=>t.ema?.86:4/3;
+const sheets={};
+function outline(c,W){c.beginPath();c.moveTo(.5*W,0);c.lineTo(W,.2*W);c.lineTo(W,.86*W);c.lineTo(0,.86*W);c.lineTo(0,.2*W);c.closePath()}
+function sheet(ema){
+  const key=ema?"ema":"kami";if(sheets[key])return sheets[key];
+  const w=document.createElement("canvas"),c=w.getContext("2d"),r=rng(47);w.width=900;w.height=ema?774:1200;
+  if(ema){
+    outline(c,900);c.clip();
+    const g=c.createLinearGradient(0,0,900,0);g.addColorStop(0,"#eccb95");g.addColorStop(.35,"#f5dcae");g.addColorStop(.7,"#efd09c");g.addColorStop(1,"#f3d8a8");c.fillStyle=g;c.fillRect(0,0,900,774);
+    for(let i=0;i<74;i++){ /* 木目 */
+      const y=i*11+r()*8,k=r()*12-6;c.strokeStyle=`rgba(176,120,62,${.09+r()*.17})`;c.lineWidth=.7+r()*2.2;
+      c.beginPath();c.moveTo(-5,y);c.bezierCurveTo(260,y+k+Math.sin(i*.5)*13,560,y-k-Math.sin(i*.5)*13,905,y+k);c.stroke();
+    }
+    c.lineJoin="miter";c.strokeStyle="#b9683f";c.lineWidth=52;c.beginPath();c.moveTo(-60,204);c.lineTo(450,0);c.lineTo(960,204);c.stroke();
+    c.strokeStyle="rgba(255,240,210,.55)";c.lineWidth=3;c.beginPath();c.moveTo(-60,232);c.lineTo(450,28);c.lineTo(960,232);c.stroke();
+    c.fillStyle="#6b3f2a";c.beginPath();c.arc(450,60,13,0,7);c.fill();
+    c.strokeStyle="rgba(120,75,35,.55)";c.lineWidth=7;outline(c,900);c.stroke();
+    /* 右下に、ことしのひつじ */
+    c.save();c.translate(722,644);c.scale(1.2,1.2);c.lineCap="round";c.strokeStyle="#6b4a3e";c.lineWidth=2.6;
+    c.fillStyle="#fffdf8";let q=new Path2D("M12 44c-15-3-17-22-3-26C7 3 27-4 36 6c8-13 29-10 33 3 14-5 28 7 23 20 13 6 9 25-5 25-4 12-22 14-29 5-8 10-26 8-29-3-9 3-17-3-17-12z");c.fill(q);c.stroke(q);
+    c.lineWidth=5;c.stroke(new Path2D("M34 58l-1 17M47 61v15M66 60l1 16M78 56l2 17"));
+    c.lineWidth=2.6;c.fillStyle="#ffe1cf";q=new Path2D("M84 16c10-6 25-1 27 11 2 11-6 20-15 20-11 0-19-9-18-19 0-5 2-9 6-12z");c.fill(q);c.stroke(q);
+    c.strokeStyle="#d6a04a";c.lineWidth=5;c.stroke(new Path2D("M84 17c-11-2-12-14-2-16 9-1 13 9 6 13M104 15c10 2 16-8 8-14-7-4-14 3-10 10"));
+    c.fillStyle="#6b4a3e";c.fill(new Path2D("M89.800 28a2.200 2.200 0 1 0 4.400 0a2.200 2.200 0 1 0-4.400 0M101.800 28a2.200 2.200 0 1 0 4.400 0a2.200 2.200 0 1 0-4.400 0"));
+    c.strokeStyle="#6b4a3e";c.lineWidth=2;c.stroke(new Path2D("M95 36c2 3 5 3 7 0"));c.restore();
+  }else{
+    c.fillStyle="#fdfbf3";c.fillRect(0,0,900,1200);
+    for(let i=0;i<9000;i++){c.fillStyle=r()<.5?"rgba(150,135,95,.05)":"rgba(255,255,255,.55)";c.fillRect(r()*900,r()*1200,1+r()*2,1+r()*2)}
+    for(let i=0;i<420;i++){
+      const x=r()*900,y=r()*1200,a=r()*6.28,l=12+r()*46;
+      c.strokeStyle=r()<.6?"rgba(165,148,105,.13)":"rgba(255,255,255,.8)";c.lineWidth=.5+r()*.8;
+      c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+Math.cos(a)*l*.5+r()*8,y+Math.sin(a)*l*.5+r()*8,x+Math.cos(a)*l,y+Math.sin(a)*l);c.stroke();
+    }
   }
+  return sheets[key]=w;
+}
+function setPaper(){
+  const w=$("washi"),k=sheet(theme.ema);w.width=k.width;w.height=k.height;w.getContext("2d").drawImage(k,0,0);
+  desk.style.setProperty("--h",high(theme));$("paper").classList.toggle("ema",!!theme.ema);
+  $("clear").textContent=theme.ema?"新しい絵馬":"新しい半紙";cv.setAttribute("aria-label",theme.ema?"絵馬":"半紙");fit();redraw();
 }
 
 /* 背景にも和紙の繊維をのせる */
@@ -322,7 +372,7 @@ cv.addEventListener("pointerdown",e=>{
   e.preventDefault();if(document.activeElement)document.activeElement.blur();
   try{cv.setPointerCapture(e.pointerId)}catch(x){}
   pid=e.pointerId;run=0;const [x,y]=at(e);
-  cur={s:1+Math.floor(Math.random()*9999),p:[[x,y,.066*size,0]]};last={t:e.timeStamp,v:0};
+  const z=size*(theme.ema?.5:1);cur={z,s:1+Math.floor(Math.random()*9999),p:[[x,y,.066*z,0,0]]};last={t:e.timeStamp,v:0};
   strokes().push(cur);ready(ctx);dab(ctx,cur,cur.p[0],cv.width);
 });
 cv.addEventListener("pointermove",e=>{
@@ -332,13 +382,13 @@ cv.addEventListener("pointermove",e=>{
   const ev=e.getCoalescedEvents?e.getCoalescedEvents():[];
   (ev.length?ev:[e]).forEach(m=>{
     const [x,y]=at(m),q=cur.p[cur.p.length-1],d=Math.hypot(x-q[0],y-q[1]);
-    if(d<.004)return;
+    if(d<(theme.ema?.0025:.004))return;
     const dt=Math.max(4,m.timeStamp-last.t);
     last.v+=(Math.min(6,d/dt*1000)-last.v)*.3;last.t=m.timeStamp;run+=d;
     const pr=m.pointerType==="pen"&&m.pressure?.45+m.pressure*1.1:1;
-    const goal=Math.max(.034,.088-last.v*.013)*size*pr,w=q[2]+(goal-q[2])*Math.min(.3,d*9);
-    const dry=Math.max(0,Math.min(.72,(last.v-1.1)*.2+(run/size-.9)*.25));
-    cur.p.push([x,y,w,q[3]+(dry-q[3])*.25]);
+    const goal=Math.max(.034,.088-last.v*.013)*cur.z*pr,w=q[2]+(goal-q[2])*Math.min(.3,d*9);
+    const dry=Math.max(0,Math.min(.72,(last.v-1.1)*.2+(run/cur.z-.9)*.25));
+    cur.p.push([x,y,w,q[3]+(dry-q[3])*.25,Math.min(400,dt)]);
     ready(ctx);seg(ctx,cur,cur.p.length-1,cv.width);
   });
 });
@@ -346,7 +396,7 @@ function lift(e){
   if(!cur||(e&&e.pointerId!==pid))return;
   const p=cur.p,n=p.length;
   if(n>5&&last.v>.9&&e&&e.timeStamp-last.t<70){ /* はらい：最後を細くする */
-    let len=0,i=n-1;while(i>1&&len<.13*Math.max(.6,size)){len+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);i--}
+    let len=0,i=n-1;while(i>1&&len<.13*Math.max(theme.ema?.3:.6,cur.z)){len+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);i--}
     for(let k=i;k<n;k++){const u=(k-i)/(n-1-i);p[k][2]*=1-u*.93;p[k][3]=Math.max(p[k][3],.31*u)}
   }else if(n>3){p.push([p[n-1][0]+.0005,p[n-1][1]+.0005,p[n-1][2]*.98,0])} /* とめ */
   cur=null;pid=null;redraw();keep();
@@ -389,29 +439,65 @@ $("name").addEventListener("input",()=>{sign();store.set("kakizome-name",nm())})
 
 /* ===== できた ===== */
 let made=null;
+function drawSign(c,n,W,ema){ /* 名前と落款 */
+  if(!n)return;
+  const z=(ema?.75:1)*W/1200,ch=[...n],x=.055*W+37*z,b=high({ema})*W-.045*W-91*z;
+  c.save();c.font=`${72*z}px "Yuji Syuku","Hiragino Mincho ProN","Yu Mincho",serif`;c.textAlign="center";c.textBaseline="middle";c.fillStyle=INK;
+  ch.forEach((t,i)=>{const y=b-(ch.length-1-i)*76*z-38*z;c.save();c.translate(x,y);if(/[ー〜~\-－―]/.test(t))c.rotate(Math.PI/2);c.fillText(t,0,0);c.restore()});
+  c.fillStyle="#d2453f";c.fillRect(x-37*z,b+17*z,74*z,74*z);
+  c.fillStyle="#fff";c.font=`${52*z}px "Yuji Syuku","Hiragino Mincho ProN",serif`;c.fillText(ch[0],x,b+55*z);c.restore();
+}
 async function compose(){
-  const W=1200,H=1600,o=document.createElement("canvas"),c=o.getContext("2d"),k=document.createElement("canvas"),kc=k.getContext("2d"),n=nm();
+  const ema=theme.ema,W=1200,H=Math.round(W*high(theme)),o=document.createElement("canvas"),c=o.getContext("2d"),k=document.createElement("canvas"),kc=k.getContext("2d"),n=nm(),th=theme,st=strokes().slice();
   o.width=k.width=W;o.height=k.height=H;
   if(n)try{await Promise.race([document.fonts.load('72px "Yuji Syuku"',n),new Promise(r=>setTimeout(r,2500))])}catch(e){}
-  c.drawImage($("washi"),0,0,W,H);
-  strokes().forEach(s=>drawStroke(kc,s,W));
-  c.save();c.shadowColor="rgba(25,25,45,.5)";c.shadowBlur=7;c.drawImage(k,0,0);c.restore(); /* にじみ */
-  if(n){
-    const ch=[...n],f=72,x=.055*W+37,b=H-.045*W-74-17;
-    c.font=`${f}px "Yuji Syuku","Hiragino Mincho ProN","Yu Mincho",serif`;c.textAlign="center";c.textBaseline="middle";c.fillStyle=INK;
-    ch.forEach((t,i)=>{const y=b-(ch.length-1-i)*76-38;c.save();c.translate(x,y);if(/[ー〜~\-－―]/.test(t))c.rotate(Math.PI/2);c.fillText(t,0,0);c.restore()});
-    c.fillStyle="#d2453f";c.beginPath();c.rect(x-37,b+17,74,74);c.fill();
-    c.fillStyle="#fff";c.font='52px "Yuji Syuku","Hiragino Mincho ProN",serif';c.fillText(ch[0],x,b+55);
-  }
-  const s=document.createElement("canvas");s.width=750;s.height=1000;s.getContext("2d").drawImage(o,0,0,750,1000);
-  return {theme,name:n,png:o.toDataURL("image/png"),jpg:s.toDataURL("image/jpeg",.86)};
+  if(ema){c.fillStyle="#c4e3f3";c.fillRect(0,0,W,H);outline(c,W);c.clip()}
+  c.drawImage(sheet(ema),0,0,W,H);
+  st.forEach(s=>drawStroke(kc,s,W));
+  c.save();c.shadowColor="rgba(25,25,45,.5)";c.shadowBlur=ema?3:7;c.drawImage(k,0,0);c.restore(); /* にじみ */
+  drawSign(c,n,W,ema);
+  const s=document.createElement("canvas");s.width=ema?900:750;s.height=Math.round(s.width*high(th));s.getContext("2d").drawImage(o,0,0,s.width,s.height);
+  return {theme:th,name:n,png:o.toDataURL("image/png"),jpg:pack(s.toDataURL("image/jpeg",.86),st)};
+}
+/* ===== 筆の動きを画像に入れる =====
+   JPEGのコメント欄に入れるので、ふつうの画像としてもそのまま開ける
+   1点 = x, y, 太さ, かすれ, 前の点からのミリ秒 */
+const MARK="KAKI1";
+function pack(url,st){
+  try{
+    const v=[];
+    st.forEach(s=>{v.push(s.s,s.p.length);s.p.forEach((q,i)=>{
+      const a=s.p[i-1],t=q[4]!=null?q[4]:a?Math.hypot(q[0]-a[0],q[1]-a[1])*900:0;
+      v.push((q[0]+1)*16000,(q[1]+1)*16000,q[2]*16000,q[3]*16000,t)})});
+    if(v.length>150000)return url;
+    let add="";
+    for(let i=0;i<v.length;i+=30000){
+      const part=v.slice(i,i+30000),n=part.length*2+MARK.length+2;let t="\xff\xfe"+String.fromCharCode(n>>8,n&255)+MARK;
+      for(const x of part){const u=Math.max(0,Math.min(65535,Math.round(x)));t+=String.fromCharCode(u>>8,u&255)}
+      add+=t;
+    }
+    const [h,b]=url.split(","),d=atob(b),at=d.charCodeAt(3)===0xe0?4+d.charCodeAt(4)*256+d.charCodeAt(5):2;
+    return h+","+btoa(d.slice(0,at)+add+d.slice(at));
+  }catch(e){return url}
+}
+function unpack(url){
+  try{
+    const d=atob(url.split(",")[1]),v=[],st=[];let i=2;
+    while(d.charCodeAt(i)===255&&d.charCodeAt(i+1)!==0xda){
+      const n=d.charCodeAt(i+2)*256+d.charCodeAt(i+3);
+      if(d.charCodeAt(i+1)===0xfe&&d.substr(i+4,5)===MARK)for(let k=i+9;k<i+2+n;k+=2)v.push(d.charCodeAt(k)*256+d.charCodeAt(k+1));
+      i+=2+n;
+    }
+    for(let k=0;k<v.length;){const s={s:v[k],p:[]},n=v[k+1];k+=2;for(let j=0;j<n;j++,k+=5)s.p.push([v[k]/16000-1,v[k+1]/16000-1,v[k+2]/16000,v[k+3]/16000,v[k+4]]);if(n)st.push(s)}
+    return st.length?st:null;
+  }catch(e){return null}
 }
 $("save").onclick=async()=>{
   if(!strokes().length)return;
   if(!nm()){$("name").focus();$("name").placeholder="名前を入れてください";return}
   $("save").disabled=true;
   try{made=await compose()}finally{$("save").disabled=false}
-  $("out").src=made.png;$("maru").classList.remove("on");$("msg").textContent="";$("submit").disabled=false;$("submit").textContent="提出する";$("submit").onclick=submit;$("done").classList.add("show");
+  $("out").src=made.png;$("maru").classList.remove("on");$("msg").textContent="";$("submit").disabled=false;$("submit").textContent=made.theme.ema?"奉納する":"提出する";$("submit").onclick=submit;$("mite").hidden=!!made.theme.ema;$("done").classList.toggle("ema",!!made.theme.ema);$("done").classList.add("show");
 };
 $("back").onclick=()=>{$("done").classList.remove("show")};
 async function submit(){
@@ -419,7 +505,7 @@ async function submit(){
   try{
     const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({name:m.theme.code+"_"+m.name,img:m.jpg,theme:m.theme.t})});
     if(!(await r.json()).ok)throw 0;
-    $("msg").textContent="提出できました！";$("maru").classList.add("on");b.disabled=false;b.textContent="作品を見る";
+    $("msg").textContent=m.theme.ema?"奉納できました！":"提出できました！";$("maru").classList.add("on");b.disabled=false;b.textContent="作品を見る";
     b.onclick=()=>{$("done").classList.remove("show");galTheme=m.theme;openGal()};
   }catch(e){b.disabled=false;b.textContent="もう一度送る";$("msg").textContent="うまく送れませんでした。電波を確認して、もう一度押してください。"}
 }
@@ -498,7 +584,9 @@ const reduce=matchMedia("(prefers-reduced-motion:reduce)");
 
 /* ===== みんなの作品 ===== */
 let works=[],sig="",timer=0,req=0,idx=0;
-const kj=(x,i,tag)=>`<${tag} class="kj"${tag==="button"?` type="button" data-i="${i}"`:""} style="--c:${CLOTH[i%CLOTH.length]};--r:${[-1.6,1.1,-.7,1.8][i%4]}deg"><span class="cord"></span><span class="rod"></span><span class="cloth"><img src="${esc(x.img)}" alt="${esc(x.name)}の書き初め"></span><span class="rod b"></span><b>${esc(x.name)}</b></${tag}>`;
+const kj=(x,i,tag)=>{
+  const e=x.code==="絵馬",pic=`<span class="pic"><img src="${esc(x.img)}" alt="${esc(x.name)}の${e?"絵馬":"書き初め"}"></span>`;
+  return `<${tag} class="kj${e?" em":""}"${tag==="button"?` type="button" data-i="${i}"`:""} style="--c:${CLOTH[i%CLOTH.length]};--r:${[-1.6,1.1,-.7,1.8][i%4]}deg">${e?`<span class="rod"></span><span class="himo"></span>${pic}`:`<span class="cord"></span><span class="rod"></span><span class="cloth">${pic}</span><span class="rod b"></span>`}<b>${esc(x.name)}</b></${tag}>`};
 const wait=t=>{$("galBody").innerHTML=`<p class="wait">${t}</p>`};
 async function loadGal(){
   clearTimeout(timer);const my=++req;let next=15000;
@@ -506,7 +594,7 @@ async function loadGal(){
     const j=await (await fetch(GAS_URL+"?theme="+encodeURIComponent(galTheme.t)+"&t="+Date.now())).json();
     if(my!==req)return;
     /* 目印のない古い作品は「テスト」に入れる */
-    works=(j.items||[]).map(x=>{const m=String(x.name).match(/^(一字|地域|テスト)_(.*)$/);return {img:x.img,name:m?m[2]:x.name,code:m?m[1]:"テスト"}}).filter(x=>x.code===galTheme.code);
+    works=(j.items||[]).map(x=>{const m=String(x.name).match(/^(一字|地域|絵馬|テスト)_(.*)$/);return {img:x.img,name:m?m[2]:x.name,code:m?m[1]:"テスト"}}).filter(x=>x.code===galTheme.code);
     const s=galTheme.code+works.map(x=>x.name+x.img.length).join("|");
     if(s!==sig){sig=s;if(works.length)$("galBody").innerHTML=`<div class="wall">${works.map((x,i)=>kj(x,i,"button")).join("")}</div>`;else{wait("まだ作品がありません");next=5000}}
   }catch(e){if(my!==req)return;if(!works.length){sig="";wait("読み込めませんでした。少し待つと、もう一度読み込みます。")}}
@@ -517,9 +605,31 @@ function openGal(){$("gal").classList.add("show");themesUI();startGal()}
 $("openGal").onclick=()=>{galTheme=theme;openGal()};
 $("closeGal").onclick=()=>{$("gal").classList.remove("show");clearTimeout(timer);req++;if(location.hash)history.replaceState(null,"",location.pathname)};
 let bigList=[];
-function showBig(i){idx=(i+bigList.length)%bigList.length;$("bigBody").innerHTML=kj(bigList[idx],idx,"div");$("prev").style.visibility=$("next").style.visibility=bigList.length>1?"":"hidden"}
+let play=0;
+/* 書いたときの速さで再生する。長い作品は、全体が14秒におさまるように速める */
+function replay(){
+  const x=bigList[idx],st=x&&(x.st===undefined?x.st=unpack(x.img):x.st),my=++play,pic=document.querySelector("#bigBody .pic");
+  $("again").hidden=!st;pic.querySelectorAll("canvas").forEach(c=>c.remove());
+  if(!st)return;
+  const ema=x.code==="絵馬",W=900,o=document.createElement("canvas"),c=o.getContext("2d");o.width=W;o.height=Math.round(W*high({ema}));
+  if(ema){outline(c,W);c.clip()}c.drawImage(sheet(ema),0,0,o.width,o.height);pic.append(o);
+  let t=450;const ev=[];
+  st.forEach(s=>{s.p.forEach((q,i)=>{t+=i?Math.min(160,q[4]):0;ev.push([t,s,i])});t+=300});
+  const k=Math.max(1,t/14000);let n=0,t0=0,signed=0;
+  const step=now=>{
+    if(my!==play)return;
+    t0=t0||now;const at=(now-t0)*k;ready(c);
+    while(n<ev.length&&ev[n][0]<=at){const [,s,i]=ev[n++],q=s.p[i];if(!i)dab(c,s,q,W);else{seg(c,s,i,W);if(i===s.p.length-1&&q[3]<.3)dab(c,s,q,W)}}
+    if(n>=ev.length&&!signed){signed=now+350}
+    if(signed&&now>signed){drawSign(c,x.name,W,ema);setTimeout(()=>{if(my===play)o.classList.add("off")},500);return}
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function showBig(i){idx=(i+bigList.length)%bigList.length;$("bigBody").innerHTML=kj(bigList[idx],idx,"div");$("prev").style.visibility=$("next").style.visibility=bigList.length>1?"":"hidden";replay()}
+$("again").onclick=replay;
 $("galBody").onclick=e=>{const b=e.target.closest(".kj");if(b){bigList=works.slice();showBig(+b.dataset.i);$("big").classList.add("show")}};
-$("prev").onclick=()=>showBig(idx-1);$("next").onclick=()=>showBig(idx+1);$("bigX").onclick=()=>$("big").classList.remove("show");
+$("prev").onclick=()=>showBig(idx-1);$("next").onclick=()=>showBig(idx+1);$("bigX").onclick=()=>{play++;$("big").classList.remove("show")};
 addEventListener("keydown",e=>{
   if($("big").classList.contains("show")){if(e.key==="ArrowRight")showBig(idx+1);if(e.key==="ArrowLeft")showBig(idx-1);if(e.key==="Escape")$("bigX").click()}
   else if(e.key==="Escape"&&$("gal").classList.contains("show"))$("closeGal").click();
@@ -528,10 +638,10 @@ addEventListener("keydown",e=>{
 function themesUI(){
   [[$("themes"),theme],[$("galThemes"),galTheme]].forEach(([el,c])=>{el.innerHTML=THEMES.map((t,i)=>`<button type="button" data-i="${i}" aria-label="${t.t}" aria-pressed="${t===c}">${t.s}</button>`).join("")});
 }
-$("themes").onclick=e=>{const b=e.target.closest("button");if(b){theme=THEMES[+b.dataset.i];themesUI();redraw()}};
+$("themes").onclick=e=>{const b=e.target.closest("button");if(b){theme=THEMES[+b.dataset.i];themesUI();setPaper()}};
 $("galThemes").onclick=e=>{const b=e.target.closest("button");if(b){galTheme=THEMES[+b.dataset.i];themesUI();startGal()}};
-themesUI();
-new ResizeObserver(fit).observe($("paper"));fit();
+themesUI();setPaper();
+new ResizeObserver(fit).observe($("paper"));
 if(location.hash==="#gallery")openGal();
 }
 </script>
