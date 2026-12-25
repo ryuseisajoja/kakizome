@@ -465,14 +465,14 @@ function grade(st){
 }
 const veil=$("veil"),card=$("card");
 const shut='<div class="row"><button type="button" data-shut>とじる</button></div>';
-veil.onclick=e=>{if(e.target===veil||e.target.closest("[data-shut]"))veil.classList.remove("show")};
+veil.onclick=e=>{if(e.target.closest("[data-again]")){$("kuji").click();return}if(e.target===veil||e.target.closest("[data-shut]"))veil.classList.remove("show")};
 $("mite").onclick=()=>{
   const g=grade(strokes());
   card.innerHTML=(g?`<div class="hyo"><h2>${esc(made.name)}さん</h2><i class="sho" style="font-style:normal">${g.sho}</i><div class="ten"><b>${g.n}</b><span>点</span></div><dl>${g.it.map(x=>`<dt>${x.k}</dt><dd>${x.v>=88?"◎":x.v>=66?"○":"△"}</dd>`).join("")}</dl><p>${g.say}</p></div>`:'<div class="hyo"><p>まだ字が少なくて、点をつけられませんでした。もう少し書いてから見せてください。</p></div>')+shut;
   veil.classList.add("show");
 };
 /* ===== おみくじ =====
-   名前から決めるので、同じ名前なら何度引いても同じ結果になる */
+   引くたびに変わる。47県は全部出るまで同じ県を出さない */
 const KEN="hokkaido北海道,aomori青森県,iwate岩手県,miyagi宮城県,akita秋田県,yamagata山形県,fukushima福島県,ibaraki茨城県,tochigi栃木県,gunma群馬県,saitama埼玉県,chiba千葉県,tokyo東京都,kanagawa神奈川県,niigata新潟県,toyama富山県,ishikawa石川県,fukui福井県,yamanashi山梨県,nagano長野県,gifu岐阜県,shizuoka静岡県,aichi愛知県,mie三重県,shiga滋賀県,kyoto京都府,osaka大阪府,hyogo兵庫県,nara奈良県,wakayama和歌山県,tottori鳥取県,shimane島根県,okayama岡山県,hiroshima広島県,yamaguchi山口県,tokushima徳島県,kagawa香川県,ehime愛媛県,kochi高知県,fukuoka福岡県,saga佐賀県,nagasaki長崎県,kumamoto熊本県,oita大分県,miyazaki宮崎県,kagoshima鹿児島県,okinawa沖縄県".split(",").map(x=>x.match(/^([a-z]+)(.+)$/).slice(1));
 const UN=["大吉","大吉","大吉","中吉","中吉","中吉","小吉","小吉","吉","吉","吉","末吉"];
 const MIKUJI={
@@ -480,17 +480,18 @@ const MIKUJI={
   食:["地元の人のおすすめに従うと吉です","おかわりは、遠慮しないのが吉です","駅の売店に、掘り出しものがあります","いつもと違うお雑煮を試すと吉です","のれんが気になった店は、入るべきです","おみやげは、自分の分も買いましょう","朝ごはんを食べに出かけると吉です"],
   出会い:["出身地の話から、仲よくなれます","久しぶりの人から、連絡が来そうです","聞き役に回ると、いい縁が続きます","はじめましての場に、早めに着くと吉です","となりの席の人と、話が合いそうです","前に会った人と、また会えます","方言がきっかけで、話がはずみます"],
   学び:["わからないと言える人が、いちばん伸びます","始めるなら、道具より先に手を動かしましょう","昔あきらめたことに、もう一度縁があります","人に教えると、自分がいちばん覚えます","歩きながら考えると、うまくいきます","三日坊主も、十回やれば一か月です","締め切りの前の日は、早く寝るのが吉です"]};
-function fortune(name){
-  let h=2027;for(const c of name.normalize("NFKC").toLowerCase())h=(h*131+c.codePointAt(0))%2147483646;
-  const r=rng(h+1);r();r();r();const pick=a=>a[Math.floor(r()*a.length)];
-  return {un:pick(UN),ken:pick(KEN),li:Object.keys(MIKUJI).map(k=>[k,pick(MIKUJI[k])])};
+let deck=[],before={};
+const pick=(k,a)=>{let v;do v=a[Math.floor(Math.random()*a.length)];while(v===before[k]);return before[k]=v};
+function fortune(){
+  if(!deck.length){deck=KEN.slice();for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}}
+  return {un:UN[Math.floor(Math.random()*UN.length)],ken:deck.pop(),li:Object.keys(MIKUJI).map(k=>[k,pick(k,MIKUJI[k])])};
 }
 $("kuji").onclick=()=>{
-  const f=fortune(made.name);
+  const f=fortune();
   card.innerHTML='<svg class="hako" viewBox="0 0 90 140" aria-label="おみくじを引いています"><path d="M45 3v30" stroke="#d9b27c" stroke-width="5" stroke-linecap="round"/><path d="M12 32l66-3 5 100-76 4z" fill="#d2453f"/><path d="M12 32l66-3 1 12-68 3z" fill="#a9322d"/><path d="M29 52l33-1 1 66-36 2z" fill="#fffdf6"/><text x="45" y="68" text-anchor="middle" font-size="14" fill="#2f3651" font-family="Yuji Syuku,serif"><tspan x="45">お</tspan><tspan x="45" dy="15">み</tspan><tspan x="45" dy="15">く</tspan><tspan x="45" dy="15">じ</tspan></text></svg>';
   veil.classList.add("show");
   setTimeout(()=>{if(!veil.classList.contains("show"))return;
-    card.innerHTML=`<div class="mikuji"><h2>二〇二七年　${esc(made.name)}さんの運勢</h2><div class="un">${f.un}</div>${f.li.map(([k,t])=>`<p><b>${k}</b>${t}</p>`).join("")}<p class="en"><b>ご縁のある県</b>${f.ken[1]}</p></div><div class="row"><a href="https://ryuseisajoja.github.io/chiiki-map/#${f.ken[0]}" target="_blank" rel="noopener">${f.ken[1]}をマップで見る</a><button type="button" data-shut>とじる</button></div>`;
+    card.innerHTML=`<div class="mikuji"><h2>二〇二七年　${esc(made.name)}さんの運勢</h2><div class="un">${f.un}</div>${f.li.map(([k,t])=>`<p><b>${k}</b>${t}</p>`).join("")}<p class="en"><b>ご縁のある県</b>${f.ken[1]}</p></div><div class="row"><a href="https://ryuseisajoja.github.io/chiiki-map/#${f.ken[0]}" target="_blank" rel="noopener">${f.ken[1]}をマップで見る</a><button type="button" data-again>もう一回引く</button><button type="button" data-shut>とじる</button></div>`;
   },reduce.matches?0:1150);
 };
 const reduce=matchMedia("(prefers-reduced-motion:reduce)");
