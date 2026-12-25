@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>書き初めアプリの一式（南魚沼用）</title>
+<meta property="og:title" content="書き初めアプリの一式（南魚沼用）"><meta property="og:description" content="コードとプロンプトを受け取れます。">
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Klee+One:wght@600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;padding:28px 18px 48px;background:#c4e3f3;color:#2f3651;font:600 17px/1.7 "Klee One","Hiragino Maru Gothic ProN",sans-serif}
+main{max-width:560px;margin:auto}h1{font:400 28px/1.3 "Yuji Syuku","Hiragino Mincho ProN",serif;margin:0 0 6px}p{margin:0 0 14px}
+section{background:#fffdf6;border-radius:4px;padding:18px;margin:16px 0;box-shadow:0 4px 12px rgba(50,70,120,.16)}
+h2{font:400 22px/1.4 "Yuji Syuku","Hiragino Mincho ProN",serif;margin:0 0 4px}
+.r{display:flex;flex-wrap:wrap;gap:10px}button,.r a{min-height:46px;padding:0 20px;border:0;border-radius:12px;font:inherit;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;background:#ffd1de;color:#2f3651}
+button{background:#d2453f;color:#fffaf0}main>p a{color:inherit}
+:focus-visible{outline:3px solid #2f3651;outline-offset:2px}
+</style></head><body><main>
+<h1>書き初めアプリの一式</h1>
+<p>3つともAIに渡して、南魚沼用に直してもらってください。<a href="../">元のアプリはこちらで見られます。</a></p>
+<section><h2>1. プロンプト</h2><p>（例：…）のところを書き換えてから、AIに送ってください。</p><div class="r"><button data-f="prompt.txt">コピーする</button><a href="prompt.txt" download>保存する</a></div></section>
+<section><h2>2. アプリのコード</h2><p>長いので、保存してAIに添付するのがおすすめです。</p><div class="r"><button data-f="index.txt">コピーする</button><a href="index.txt" download>保存する</a></div></section>
+<section><h2>3. 作品を集めるコード</h2><p>Google Apps Scriptに貼るコードです。</p><div class="r"><button data-f="apps_script.txt">コピーする</button><a href="apps_script.txt" download>保存する</a></div></section>
+<p>LINEの中で保存できないときは、SafariやChromeで開き直してください。</p>
+</main><script>
+/* 押してすぐコピーできるように、先に読み込んでおく */
+document.querySelectorAll("button").forEach(async b=>{
+  let t="";const get=async()=>t=t||await (await fetch(b.dataset.f)).text();get().catch(()=>{});
+  b.onclick=async()=>{
+    let ok=false;
+    try{await get();await navigator.clipboard.writeText(t);ok=true}catch(e){
+      const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;top:0;opacity:0";document.body.append(a);a.select();a.setSelectionRange(0,t.length);ok=!!t&&document.execCommand("copy");a.remove()}
+    b.textContent=ok?"コピーしました":"コピーできませんでした";setTimeout(()=>b.textContent="コピーする",2500);
+  };
+});
+</script></body></html>
