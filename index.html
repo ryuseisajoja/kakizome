@@ -583,6 +583,9 @@ $("kuji").onclick=()=>{
 const reduce=matchMedia("(prefers-reduced-motion:reduce)");
 
 /* ===== みんなの作品 ===== */
+/* 一覧に出さない作品。画像の中身で見分けるので、同じ人が書き直して出した作品はちゃんと出る */
+const HIDE=[1916808534];
+const mark=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(Math.imul(h,33)^t.charCodeAt(i))>>>0;return h};
 let works=[],sig="",timer=0,req=0,idx=0;
 const kj=(x,i,tag)=>{
   const e=x.code==="絵馬",pic=`<span class="pic"><img src="${esc(x.img)}" alt="${esc(x.name)}の${e?"絵馬":"書き初め"}"></span>`;
@@ -594,7 +597,7 @@ async function loadGal(){
     const j=await (await fetch(GAS_URL+"?theme="+encodeURIComponent(galTheme.t)+"&t="+Date.now())).json();
     if(my!==req)return;
     /* 目印のない古い作品は「テスト」に入れる */
-    works=(j.items||[]).map(x=>{const m=String(x.name).match(/^(一字|地域|絵馬|テスト)_(.*)$/);return {img:x.img,name:m?m[2]:x.name,code:m?m[1]:"テスト"}}).filter(x=>x.code===galTheme.code);
+    works=(j.items||[]).filter(x=>!HIDE.includes(mark(x.img))).map(x=>{const m=String(x.name).match(/^(一字|地域|絵馬|テスト)_(.*)$/);return {img:x.img,name:m?m[2]:x.name,code:m?m[1]:"テスト"}}).filter(x=>x.code===galTheme.code);
     const s=galTheme.code+works.map(x=>x.name+x.img.length).join("|");
     if(s!==sig){sig=s;if(works.length)$("galBody").innerHTML=`<div class="wall">${works.map((x,i)=>kj(x,i,"button")).join("")}</div>`;else{wait("まだ作品がありません");next=5000}}
   }catch(e){if(my!==req)return;if(!works.length){sig="";wait("読み込めませんでした。少し待つと、もう一度読み込みます。")}}
